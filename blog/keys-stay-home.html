@@ -7,7 +7,7 @@
   <meta name="description" content="An agent that can read a key can leak it. So in KALYPSO, agents never get one. Here is how the keys stay home, and what changed this week.">
   <meta property="og:title" content="Your agents shouldn&#x27;t hold your keys · KALYPSO">
   <meta property="og:description" content="An agent that can read a key can leak it. So in KALYPSO, agents never get one. Here is how the keys stay home, and what changed this week.">
-  <meta property="og:image" content="https://kalyppso.github.io/website/assets/overview-dark.png">
+  <meta property="og:image" content="https://kalyppso.github.io/website/assets/blog/valve-teal.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark light">
@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../docker.css?v=18">
+  <link rel="stylesheet" href="../docker.css?v=20">
 </head>
 <body class="blog-page">
   <header class="nav">
@@ -42,13 +42,15 @@
 
   <main id="main">
     <article class="post">
-      <header class="post-head">
-        <a class="post-back" href="./">&larr; All posts</a>
-        <p class="post-meta"><span class="tag">Security</span><time datetime="2026-11-15">November 15, 2026</time></p>
-        <h1>Your agents shouldn&#x27;t hold your keys</h1>
-        <p class="post-lead">An agent that can read a key can leak it. So in KALYPSO, agents never get one. Here is how the keys stay home, and what changed this week.</p>
+      <header class="post-head with-art">
+        <div class="post-head-copy">
+          <a class="post-back" href="./">&larr; All posts</a>
+          <p class="post-meta"><span class="tag">Security</span><time datetime="2026-11-15">November 15, 2026</time></p>
+          <h1>Your agents shouldn&#x27;t hold your keys</h1>
+          <p class="post-lead">An agent that can read a key can leak it. So in KALYPSO, agents never get one. Here is how the keys stay home, and what changed this week.</p>
+        </div>
+        <div class="post-cover post-art"><img src="../assets/blog/valve-teal.webp" alt="A closed glass shell in teal haze" width="720" height="1280" loading="lazy" decoding="async"></div>
       </header>
-      <div class="post-cover wide"><img src="../assets/art/glass-1.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
       <div class="post-body">
 <p>The quickest way to give an agent a model is to paste an API key into its environment. It's also the quickest way to lose that key: anything the agent can read, it can print, log, commit or send somewhere. KALYPSO starts from the other end. Agents never hold your real keys.</p>
 <h2>A stand-in key, swapped at the gateway</h2>
@@ -64,7 +66,7 @@
 </ul>
 <p>The details are in the <a href="https://github.com/kalyppso/kalypso/pull/157">pull request</a>, and the whole design is in the <a href="https://github.com/kalyppso/kalypso/blob/main/docs/ARCHITECTURE.md">architecture notes</a>.</p>
 </div>
-      <footer class="post-more"><p>Keep reading</p><a class="post-next" href="any-provider-egress-board.html"><span>Product · November 14, 2026</span><b>Any AI provider, an egress proxy and Board tasks</b></a><a class="post-next" href="meet-kalypso.html"><span>Release · November 13, 2026</span><b>Meet kalypso: one chat that runs your crew</b></a></footer>
+      <footer class="post-more"><p>Keep reading</p><a class="post-next" href="any-provider-egress-board.html"><span>Product · <time datetime="2026-11-14">November 14, 2026</time></span><b>Any AI provider, an egress proxy and Board tasks</b></a><a class="post-next" href="meet-kalypso.html"><span>Release · <time datetime="2026-11-13">November 13, 2026</time></span><b>Meet kalypso: one chat that runs your crew</b></a></footer>
     </article>
   </main>
 

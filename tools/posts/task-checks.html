@@ -1,0 +1,11 @@
+<p>Ask an agent whether it's done and it will usually say yes. Models judge their own work kindly, and an agent that has run out of turns still writes a confident summary. If "done" means "the agent said so", the review queue fills with work that doesn't run.</p>
+<p>In KALYPSO 1.0, done means a check passed.</p>
+<h2>A check command per task</h2>
+<p>Give a task a check, such as <code>npm test</code>, <code>cargo test</code> or <code>make lint</code>, and the agent is told about it up front: the task only counts as done when that command exits 0. When the agent says it's finished, KALYPSO runs the check itself, in the agent's own sandbox, never on your machine.</p>
+<h2>Pass, retry or stop</h2>
+<p>If the check passes, the task goes to review with the end of the check's output attached, so you can see what was proven. If it fails, the task goes back to the agent with the failure output and a request: explain in two or three lines why it failed and what you'll do differently, and don't edit the tests to make them pass. After three attempts, or however many you set, the task is marked failed and stays put.</p>
+<h2>Stopping short isn't finishing</h2>
+<p>A run that hit its turn limit or its budget used to land in review like any other. Now the runners report that they stopped short, and the task fails with the reason, "stopped at its limit of 40 turns", instead of pretending to be done.</p>
+<h2>Why this works</h2>
+<p>Research on self-correction keeps finding the same thing: models get better from real feedback, like a failing test and its output, and much less from reviewing their own answer. A check turns "looks done" into "is done", and the retry gives the agent the one thing that helps it: the actual error.</p>
+<p>Task checks are part of KALYPSO 1.0 (<a href="https://github.com/kalyppso/kalypso/issues/162">#162</a>).</p>

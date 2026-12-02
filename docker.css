@@ -573,3 +573,22 @@ html.dk .mega-tx { display: block; min-width: 0; }
 html.dk .mega a:hover .mega-ic { background: #101010; border-color: #101010; color: #fffdfa; }
 html.dk.nav-dark:not(.white) .mega-ic { border-color: rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06); }
 html.dk.nav-dark:not(.white) .mega a:hover .mega-ic { background: #f6f4ef; border-color: #f6f4ef; color: #101010; }
+
+/* Blog with portrait art: tall glass shells, kept whole by a 4:5 crop. */
+html.dk .blog-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html.dk .blog-list .post-cover { aspect-ratio: 4 / 5; }
+html.dk .post-card.featured .post-cover { flex: 0 0 36%; aspect-ratio: 4 / 5; min-height: 0; }
+html.dk .post-card.featured .post-card-copy { padding: 48px 52px; }
+html.dk .post-cover img { object-position: 50% 45%; }
+html.dk .post-head.with-art { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 56px; align-items: end; }
+html.dk .post-cover.post-art { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 5; }
+@media (max-width: 1080px) {
+  html.dk .blog-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  html.dk .blog-list { grid-template-columns: 1fr; }
+  html.dk .blog-list .post-cover, html.dk .post-card.featured .post-cover { flex: none; aspect-ratio: 1 / 1; }
+  html.dk .post-card.featured .post-card-copy { padding: 26px 24px 30px; }
+  html.dk .post-head.with-art { grid-template-columns: 1fr; gap: 32px; }
+  html.dk .post-cover.post-art { aspect-ratio: 1 / 1; max-width: 420px; }
+}

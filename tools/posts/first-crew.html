@@ -1,0 +1,13 @@
+<p>This is the short path from installing KALYPSO to a crew doing real work. It takes about ten minutes, most of it reading.</p>
+<h2>1. Install and connect a model</h2>
+<p>Download KALYPSO for macOS, Windows or Linux and open it. The first-run setup checks for Docker or Podman, which is where agents work, each in its own sandbox. Then open Settings, Models and connect a provider: Anthropic for Claude, OpenAI, Groq, OpenRouter, or a model running locally with Ollama. The key goes into the Vault. Agents use it through KALYPSO and never see it.</p>
+<h2>2. Ask kalypso</h2>
+<p>Open Ask and describe the work the way you'd say it to a colleague: "The login test is flaky on CI and the README is out of date. Sort both out." kalypso splits that into parts, creates an agent for each one, and starts them in parallel. Each agent gets its own sandbox, its own files and only the access you've allowed.</p>
+<h2>3. Follow it on the Board</h2>
+<p>Every part becomes a task on the Board: queued, running, in review, done. Open a task to see what its agent did, step by step, down to the commands it ran. If something needs your yes, like a command your rules say to ask about, the request shows up in the chat and nothing runs until you answer.</p>
+<h2>4. Review the result</h2>
+<p>When an agent finishes, its task waits in review with a summary of what changed. Approve it, or send it back with notes and it tries again with them. For code, the agent works on its own branch and can open a pull request on the repository you linked.</p>
+<h2>5. Set the limits once</h2>
+<p>Two pages are worth a minute before you leave agents running. Spend sets a monthly limit and caps per agent: when one is reached, its agents pause, they don't keep spending. Rules decide what agents may do, written in plain English: "never push to main", "ask before deleting files". Both apply to every agent, kalypso included.</p>
+<h2>That's it</h2>
+<p>From here it's mostly asking. kalypso remembers how you like to work across chats, and you can see and remove anything it keeps. Something broken or confusing? Tell us on <a href="https://github.com/kalyppso/kalypso/issues">GitHub</a>.</p>

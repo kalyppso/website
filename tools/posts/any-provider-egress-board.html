@@ -1,0 +1,7 @@
+<h2>Any AI provider</h2>
+<p>KALYPSO started with Claude. Agents can now use any OpenAI-compatible provider as well: OpenAI, OpenRouter, Groq, Mistral and others, or a local model through Ollama. Pick one for each agent, set how hard it should think, and add any other provider by its base URL. The gateway meters and caps them all the same way.</p>
+<h2>An egress proxy for every workspace</h2>
+<p>Sandboxes don't get the open internet. Their traffic goes through a small proxy that follows your rules: known hosts pass, unknown ones can wait for you to approve them, and blocked ones never connect. Each sandbox has its own credentials for the proxy, so one agent can't borrow another's access.</p>
+<h2>Board tasks</h2>
+<p>The Board turns work into tasks you can hand to an agent and follow. Each task shows who has it, what they did and where it ended up, so a crew working in parallel is still easy to read.</p>
+<p>All three are in <a href="https://github.com/kalyppso/kalypso/pull/144">this pull request</a>. Until the next release is out, you can build from main.</p>

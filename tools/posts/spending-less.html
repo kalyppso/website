@@ -1,0 +1,10 @@
+<p>Most of what a coding agent reads isn't your code. It's tool output: test runners, installers, build logs. A single <code>npm install</code> can send thousands of tokens of progress bars and colour codes to the model, and you pay for every one of them on every turn after that.</p>
+<p>KALYPSO 1.0 cuts that waste in a few places, without making agents worse.</p>
+<h2>Tidy tool output, the same way every time</h2>
+<p>Before a request reaches the model, KALYPSO trims noise from tool results: colour codes, progress bars that redraw the same line, the same warning repeated four hundred times, long blocks of encoded data, and outputs so long only their start and end matter. It never touches files an agent reads, so code is never changed, and it gives the same output for the same input every time, so prompt caching keeps working. The Spend page shows how many tokens each rule saved, and each can be switched off.</p>
+<h2>Stop agents going in circles</h2>
+<p>Sometimes an agent gets stuck: it runs the same command, gets the same result, and runs it again. KALYPSO notices when the exact same call comes six times in a row with nothing in between, refuses it, pauses the agent and tells you why. Waiting on purpose, like waiting for another agent, doesn't count.</p>
+<h2>Long runs on any model</h2>
+<p>Agents on models other than Claude used to keep every message forever and eventually hit the model's limit. Now they clear old tool output first, in one large step, and when that isn't enough, write a structured summary and carry on from it plus their last few turns. KALYPSO keeps the full history, and the summary is stored, so a restart picks up where it left off. Claude agents are left to Claude's own tools for this, which keep its cache and reasoning intact.</p>
+<h2>What we didn't do</h2>
+<p>We didn't add a second model that rewrites your prompts to make them shorter. It spends tokens to save tokens, adds delay, can drop the exact names an agent needs, and breaks caching. Cheap, predictable trimming beats clever compression here.</p>

@@ -1,0 +1,13 @@
+<p>The quickest way to give an agent a model is to paste an API key into its environment. It's also the quickest way to lose that key: anything the agent can read, it can print, log, commit or send somewhere. KALYPSO starts from the other end. Agents never hold your real keys.</p>
+<h2>A stand-in key, swapped at the gateway</h2>
+<p>Each agent gets a <code>kx_</code> key. It only works against the KALYPSO gateway running on your machine, and you can revoke it at any time. When the agent calls a model, the gateway checks the call, meters it against your budget, and only then adds your real provider key on the way out. The real key lives encrypted in the Vault and never enters a sandbox.</p>
+<h2>Secrets an agent needs arrive as files</h2>
+<p>Some work does need a secret, like a GitHub token to open a pull request. You give it to the agents that need it, from the Vault or from the agent's page, and it appears as a file in <code>/run/kalypso/secrets</code>. It never goes into a prompt.</p>
+<h2>New this week: the gateway scrubs them too</h2>
+<p>A file the agent can read is still something the agent can quote. If a delivered secret ends up in a model request, say because the agent pasted a config file into its context, the gateway now replaces it before the request leaves your machine. If it can't check a request, it doesn't send it.</p>
+<ul>
+<li>Real model keys: in the Vault, added at the gateway, never in a sandbox.</li>
+<li>Delivered secrets: files in <code>/run/kalypso/secrets</code>, given per agent.</li>
+<li>Model requests: checked and scrubbed of delivered secrets before they leave.</li>
+</ul>
+<p>The details are in the <a href="https://github.com/kalyppso/kalypso/pull/157">pull request</a>, and the whole design is in the <a href="https://github.com/kalyppso/kalypso/blob/main/docs/ARCHITECTURE.md">architecture notes</a>.</p>

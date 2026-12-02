@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blog · KALYPSO</title>
-  <meta name="description" content="Notes on building KALYPSO: running AI agents safely on your own machine.">
+  <meta name="description" content="What we&#x27;re building into KALYPSO, why, and how it works underneath.">
   <meta property="og:title" content="Blog · KALYPSO">
-  <meta property="og:description" content="Notes on building KALYPSO: running AI agents safely on your own machine.">
-  <meta property="og:image" content="https://kalyppso.github.io/website/assets/overview-dark.png">
+  <meta property="og:description" content="What we&#x27;re building into KALYPSO, why, and how it works underneath.">
+  <meta property="og:image" content="https://kalyppso.github.io/website/assets/blog/layers-blue.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark light">
@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../docker.css?v=18">
+  <link rel="stylesheet" href="../docker.css?v=20">
 </head>
 <body class="blog-page">
   <header class="nav">
@@ -47,16 +47,36 @@
       <p class="sub">What we're building into KALYPSO, why, and how it works underneath.</p>
     </section>
     <section class="blog-list">
-      <a class="post-card featured" href="keys-stay-home.html">
-        <div class="post-cover "><img src="../assets/art/glass-1.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
+      <a class="post-card featured" href="memory.html">
+        <div class="post-cover "><img src="../assets/blog/layers-blue.webp" alt="Layered glass shells in blue light" width="720" height="1280" loading="lazy" decoding="async"></div>
+        <div class="post-card-copy"><p class="post-meta"><span class="tag">Product</span><time datetime="2026-12-02">December 2, 2026</time></p><h2>How KALYPSO remembers</h2><p>Pasting every note into every prompt doesn&#x27;t scale. In KALYPSO 1.0, agents start with a small index of what they know and look up the rest when they need it.</p></div>
+      </a>
+      <a class="post-card" href="first-crew.html">
+        <div class="post-cover "><img src="../assets/blog/shells-coral.webp" alt="Five translucent shells in coral light" width="720" height="1280" loading="lazy" decoding="async"></div>
+        <div class="post-card-copy"><p class="post-meta"><span class="tag">Guide</span><time datetime="2026-12-01">December 1, 2026</time></p><h2>Your first crew in ten minutes</h2><p>From installing KALYPSO to a crew doing real work: connect a model, ask kalypso, follow the Board, and set your limits once.</p></div>
+      </a>
+      <a class="post-card" href="kx-undo.html">
+        <div class="post-cover "><img src="../assets/blog/penshell-smoke.webp" alt="A translucent glass shell in smoky twilight" width="720" height="1280" loading="lazy" decoding="async"></div>
+        <div class="post-card-copy"><p class="post-meta"><span class="tag">Product</span><time datetime="2026-11-30">November 30, 2026</time></p><h2>Let kalypso set things up, and undo anything</h2><p>Ask for a sandbox, a budget and a rule in one message. kalypso asks before giving agents more reach, never sees a secret, and every change has an Undo.</p></div>
+      </a>
+      <a class="post-card" href="task-checks.html">
+        <div class="post-cover "><img src="../assets/blog/penshell-twilight.webp" alt="A translucent glass shell in twilight" width="720" height="1280" loading="lazy" decoding="async"></div>
+        <div class="post-card-copy"><p class="post-meta"><span class="tag">Product</span><time datetime="2026-11-29">November 29, 2026</time></p><h2>Done means the check passes</h2><p>Agents judge their own work kindly. In KALYPSO 1.0 a task is done when its check command passes, and a failure goes back to the agent with the real error.</p></div>
+      </a>
+      <a class="post-card" href="spending-less.html">
+        <div class="post-cover "><img src="../assets/blog/layers-fans.webp" alt="Layered translucent glass fans" width="720" height="1280" loading="lazy" decoding="async"></div>
+        <div class="post-card-copy"><p class="post-meta"><span class="tag">Engineering</span><time datetime="2026-11-28">November 28, 2026</time></p><h2>Spending less without making agents worse</h2><p>Most of what a coding agent reads is tool output. Here is how KALYPSO trims it, stops agents going in circles, and keeps long runs within any model&#x27;s limit.</p></div>
+      </a>
+      <a class="post-card" href="keys-stay-home.html">
+        <div class="post-cover "><img src="../assets/blog/valve-teal.webp" alt="A closed glass shell in teal haze" width="720" height="1280" loading="lazy" decoding="async"></div>
         <div class="post-card-copy"><p class="post-meta"><span class="tag">Security</span><time datetime="2026-11-15">November 15, 2026</time></p><h2>Your agents shouldn&#x27;t hold your keys</h2><p>An agent that can read a key can leak it. So in KALYPSO, agents never get one. Here is how the keys stay home, and what changed this week.</p></div>
       </a>
       <a class="post-card" href="any-provider-egress-board.html">
-        <div class="post-cover "><img src="../assets/art/glass-3.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
+        <div class="post-cover "><img src="../assets/blog/fans-coral.webp" alt="Five translucent glass fans on a coral and blue gradient" width="720" height="1280" loading="lazy" decoding="async"></div>
         <div class="post-card-copy"><p class="post-meta"><span class="tag">Product</span><time datetime="2026-11-14">November 14, 2026</time></p><h2>Any AI provider, an egress proxy and Board tasks</h2><p>Three larger pieces landed on main: bring any model, keep each sandbox&#x27;s traffic on a leash, and hand work out as tasks. They ship in the next release.</p></div>
       </a>
       <a class="post-card" href="meet-kalypso.html">
-        <div class="post-cover "><img src="../assets/art/glass-0.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
+        <div class="post-cover "><img src="../assets/blog/spiral-amber.webp" alt="A glass spiral shell with amber edges" width="720" height="1280" loading="lazy" decoding="async"></div>
         <div class="post-card-copy"><p class="post-meta"><span class="tag">Release</span><time datetime="2026-11-13">November 13, 2026</time></p><h2>Meet kalypso: one chat that runs your crew</h2><p>KALYPSO 0.2.2 beta adds kalypso, an agent you talk to that plans the work and hands it to the rest of your crew.</p></div>
       </a>
     </section>

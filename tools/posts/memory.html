@@ -1,0 +1,15 @@
+<p>An agent forgets everything when its run ends. The obvious fix is to save notes and paste all of them into every prompt. That works for ten notes. At a few hundred, every run starts by reading pages of things that have nothing to do with the task, and you pay for those tokens each time.</p>
+<p>So in KALYPSO 1.0, memory works more like a library than a backpack.</p>
+<h2>An index, not a dump</h2>
+<p>Every memory has a one-line summary and an id. When an agent starts, it gets an index: up to 30 of those lines, capped at about 3,000 characters, with the ones that match its task first. That's enough to know what it knows. When it needs the details, it asks for them:</p>
+<p><code>kx memory recall STRIPE_TEST_KEY</code> searches every memory it can see, and <code>kx memory recall me-4f2a…</code> opens one in full.</p>
+<p>Search runs on SQLite's full-text index, so exact names, file paths and error codes are found as written, and "deploys" still finds "deploy". It all lives in the same local database as the rest of KALYPSO: no extra server, and your backups cover it.</p>
+<h2>Shared, or private</h2>
+<p>By default a memory is shared with every agent in the namespace. One agent learns that releases go through the tag workflow, and the next agent, on a different model, starts out knowing it. An agent can also keep a memory to itself with <code>--private</code>, and no other agent can read or change it.</p>
+<h2>Keeping it short</h2>
+<p>Stores like this tend to fill up with near-copies: "the API runs on port 8080", then "the API runs on port 8081". When an agent saves something that mostly matches a memory it can already see, KALYPSO updates that memory instead of adding another. Facts that change stay one fact.</p>
+<h2>You can see all of it</h2>
+<p>The new Memory page lists everything, shared and private: search it, filter by agent, edit a line or delete it. Every change is in the audit log with who made it. If you'd rather agents kept nothing, one switch in Chat settings turns memory off for all of them.</p>
+<h2>What's next</h2>
+<p>Keyword search can't connect "how do we ship" to "releases go through the tag workflow". The next step is search by meaning, with a small embedding model that runs on your machine, offline, merged with keyword search so exact names still win. The design borrows from the tiered context in OpenViking and the update rules in Mem0, kept inside KALYPSO so nothing leaves your computer.</p>
+<p>Memory is part of KALYPSO 1.0. You can follow the work on <a href="https://github.com/kalyppso/kalypso/issues/129">GitHub</a>.</p>
