@@ -592,3 +592,15 @@ html.dk .post-cover.post-art { border-radius: 16px; overflow: hidden; aspect-rat
   html.dk .post-head.with-art { grid-template-columns: 1fr; gap: 32px; }
   html.dk .post-cover.post-art { aspect-ratio: 1 / 1; max-width: 420px; }
 }
+
+/* Works with: providers and tools as quiet monochrome logos with their names. */
+html.dk main > section.works { padding-top: 110px; }
+html.dk .works h2 span { color: var(--text-3); }
+html.dk .works-label { margin: 40px 0 14px; color: var(--text-3); font: 500 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; }
+html.dk .works-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); border-top: 1px solid var(--hair); border-left: 1px solid var(--hair); }
+html.dk .works-row li { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 18px; border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); color: var(--text-2, #55575e); font-size: 15px; font-weight: 500; transition: color .25s cubic-bezier(.2,.7,.2,1), background-color .25s cubic-bezier(.2,.7,.2,1); }
+html.dk .works-row li:hover { color: var(--text); background: color-mix(in srgb, var(--text) 4%, transparent); }
+html.dk .works-row svg { width: 20px; height: 20px; flex: none; }
+html.dk .works-row li.wm-only span { font-weight: 650; letter-spacing: -.01em; }
+html.dk .works-note { margin: 16px 0 0; color: var(--text-3); font-size: 13px; }
+@media (max-width: 560px) { html.dk .works-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } html.dk .works-row li { min-height: 54px; padding: 0 12px; font-size: 14px; } }
