@@ -117,15 +117,24 @@ def page(title, desc, og, main):
 
 
 def index():
-    cards = []
-    for i, p in enumerate(POSTS):
-        featured = " featured" if i == 0 else ""
-        cards.append(
-            f'      <a class="post-card{featured}" href="{p["slug"]}.html">\n'
-            f"        {cover(p)}\n"
-            f'        <div class="post-card-copy"><p class="post-meta"><span class="tag">{p["tag"]}</span>{when(p)}</p>'
-            f'<h2>{e(p["title"])}</h2><p>{e(p["lead"])}</p></div>\n'
-            f"      </a>"
+    # One featured post with a wide crop of its art, then a calm list: date and tag, title, lead,
+    # and a small square of the art on the right.
+    f = POSTS[0]
+    featured = (
+        f'    <a class="blog-feature" href="{f["slug"]}.html">\n'
+        f"      {cover(f, 'feature-art')}\n"
+        f'      <div class="blog-feature-copy"><p class="post-meta"><span class="tag">Latest · {f["tag"]}</span>{when(f)}</p>'
+        f'<h2>{e(f["title"])}</h2><p>{e(f["lead"])}</p><span class="blog-read">Read the post →</span></div>\n'
+        f"    </a>"
+    )
+    rows = []
+    for p in POSTS[1:]:
+        rows.append(
+            f'      <li><a class="blog-row" href="{p["slug"]}.html">\n'
+            f'        <p class="post-meta"><span class="tag">{p["tag"]}</span>{when(p)}</p>\n'
+            f'        <div class="blog-row-copy"><h2>{e(p["title"])}</h2><p>{e(p["lead"])}</p></div>\n'
+            f"        {cover(p, 'row-art')}\n"
+            f"      </a></li>"
         )
     main = (
         '    <section class="blog-head">\n'
@@ -133,7 +142,7 @@ def index():
         "      <h1>Notes from the workshop.</h1>\n"
         "      <p class=\"sub\">What we're building into KALYPSO, why, and how it works underneath.</p>\n"
         "    </section>\n"
-        '    <section class="blog-list">\n' + "\n".join(cards) + "\n    </section>"
+        '    <section class="blog-index">\n' + featured + '\n    <ul class="blog-rows">\n' + "\n".join(rows) + "\n    </ul>\n    </section>"
     )
     first = POSTS[0]
     return page(
