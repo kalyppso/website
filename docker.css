@@ -812,3 +812,6 @@ html.dk:not(.white) .show-main .show-shot .lt { display: block; }
 html.dk.white .show-main .show-shot .dk { display: block; }
 html.dk.white .show-main .show-shot .lt { display: none; }
 html.dk.white .use-img { background: #101010 !important; }
+
+/* The hero art fades out toward the bottom instead of stopping at the hero's edge. */
+html.dk #kalypso { -webkit-mask-image: linear-gradient(#000 55%, transparent 100%); mask-image: linear-gradient(#000 55%, transparent 100%); }
