@@ -659,3 +659,26 @@ html.dk .server-code .c { color: #85858c; }
   html.dk .free-table > div { grid-template-columns: 1fr; gap: 4px; }
   html.dk .free-table .head { display: none; }
 }
+
+/* Governance: controls on the left, an example audit log on the right. */
+html.dk .govern { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 64px; align-items: start; }
+html.dk .govern-list { margin: 0; border-top: 1px solid var(--hair); }
+html.dk .govern-list > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--hair); }
+html.dk .govern-list dt { font-weight: 500; }
+html.dk .govern-list dd { margin: 0; color: var(--text-2); line-height: 1.55; }
+html.dk .govern-log { position: sticky; top: 110px; margin-top: 150px; border-radius: 14px; background: var(--night); color: #e8e8ea; overflow: hidden; }
+html.dk .gl-head { display: flex; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid #262626; font: 12px var(--mono); color: #85858c; }
+html.dk .govern-log ol { list-style: none; margin: 0; padding: 8px 0; }
+html.dk .govern-log li { display: grid; grid-template-columns: 64px 84px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 9px 20px; font: 13px/1.5 var(--mono); }
+html.dk .govern-log li + li { border-top: 1px solid #1c1c1c; }
+html.dk .govern-log i { font-style: normal; font-size: 12px; }
+html.dk .govern-log i.ok { color: #9aa0a6; }
+html.dk .govern-log i.ask { color: #e8e8ea; text-decoration: underline; text-underline-offset: 3px; }
+html.dk .govern-log i.no { color: #e8e8ea; font-weight: 600; }
+html.dk .govern-log b { font-weight: 400; color: #b4b4b8; }
+html.dk .govern-log code { color: #e8e8ea; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  html.dk .govern { grid-template-columns: 1fr; gap: 32px; }
+  html.dk .govern-log { position: static; margin-top: 0; }
+  html.dk .govern-list > div { grid-template-columns: 1fr; gap: 6px; }
+}

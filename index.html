@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="docker.css?v=23">
+  <link rel="stylesheet" href="docker.css?v=24">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -34,6 +34,7 @@
       </div>
       <a class="nav-link" href="#layers">How it works</a>
       <a class="nav-link" href="#download">Download</a>
+      <a class="nav-link" href="#govern">Governance</a>
       <a class="nav-link" href="#free">Free models</a>
       <a class="nav-link" href="#faq">FAQ</a>
       <a class="nav-link" href="docs/">Docs</a>
@@ -255,6 +256,33 @@
         <li><b>Not a model.</b> Bring any provider, or run one locally.</li>
         <li><b>Not a replacement for your agent.</b> Claude Code runs inside it, under the same rules.</li>
       </ul>
+    </section>
+
+    <!-- Governance: what you control, and the record it leaves. -->
+    <section class="govern" id="govern" aria-labelledby="govern-title">
+      <div class="govern-copy">
+        <span class="tag">Governance</span>
+        <h2 id="govern-title">Govern your AI workspace. <span>Not just one agent.</span></h2>
+        <p class="sub">Each workspace has its own rules, keys, budget and record. Set them once, and every agent in it works inside them, whichever model or runtime it uses.</p>
+        <dl class="govern-list">
+          <div><dt>Rules</dt><dd>Block, ask or warn, for commands, files, hosts and tools. Scoped to the whole workspace or one sandbox. A model can judge the rules you write in plain words.</dd></div>
+          <div><dt>Approvals</dt><dd>Held calls wait in the Inbox, with a copy to Slack, Discord, Teams or ntfy. No answer in time means no.</dd></div>
+          <div><dt>Access</dt><dd>Secrets are granted per workspace or per agent, and model keys never enter a sandbox. Revoke a stand-in key and that agent is cut off.</dd></div>
+          <div><dt>Budgets</dt><dd>A monthly limit per workspace, caps per sandbox or key, an alert before the limit, and an option to refuse models with no known price.</dd></div>
+          <div><dt>Record</dt><dd>Every decision is in the audit log: allowed, denied, approved, each secret use and each outbound host.</dd></div>
+        </dl>
+      </div>
+      <div class="govern-log" role="img" aria-label="Example audit log: one call allowed, one waiting for approval, one blocked, one stopped at the budget cap">
+        <div class="gl-head"><span>Audit</span><span>workspace: work</span></div>
+        <ol>
+          <li><i class="ok">allow</i><b>coder</b><code>git push origin fix/flaky-test</code></li>
+          <li><i class="ok">allow</i><b>coder</b><code>GET registry.npmjs.org</code></li>
+          <li><i class="ask">ask</i><b>coder</b><code>curl https://paste.example.net</code></li>
+          <li><i class="no">block</i><b>reviewer</b><code>git push --force origin main</code></li>
+          <li><i class="ok">secret</i><b>deployer</b><code>GITHUB_TOKEN, as a file</code></li>
+          <li><i class="no">cap</i><b>research</b><code>monthly cap of $20 reached</code></li>
+        </ol>
+      </div>
     </section>
 
     <!-- Free model providers, from a maintained list. -->
