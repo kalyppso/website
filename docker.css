@@ -454,7 +454,7 @@ html.dk .post-back:hover { color: var(--text); }
 html.dk .post-head h1 { font-size: clamp(36px, 4.6vw, 58px); }
 html.dk .post-lead { font-size: 20px; line-height: 1.55; color: var(--text-2); margin: 0; max-width: 60ch; }
 html.dk .post-cover.wide { border-radius: 16px; overflow: hidden; aspect-ratio: 21 / 9; }
-html.dk .post-body { max-width: 68ch; margin: 48px auto 0; font-size: 18px; line-height: 1.75; color: #2a2b30; }
+html.dk .post-body { max-width: 68ch; margin: 48px auto 0; font-size: 18px; line-height: 1.75; color: var(--text-2); }
 html.dk.white .post-body { color: #2a2b30; }
 html.dk .post-body h2 { font-size: 28px; font-weight: 400; letter-spacing: -0.02em; margin: 52px 0 12px; line-height: 1.2; }
 html.dk .post-body p, html.dk .post-body ul { margin: 0 0 22px; }
