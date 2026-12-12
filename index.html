@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="docker.css?v=23">
+  <link rel="stylesheet" href="docker.css?v=25">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -34,6 +34,7 @@
       </div>
       <a class="nav-link" href="#layers">How it works</a>
       <a class="nav-link" href="#download">Download</a>
+      <a class="nav-link" href="#govern">Governance</a>
       <a class="nav-link" href="#free">Free models</a>
       <a class="nav-link" href="#faq">FAQ</a>
       <a class="nav-link" href="docs/">Docs</a>
@@ -224,6 +225,18 @@
       </div>
     </section>
 
+    <!-- Why now, and who it is for. -->
+    <section class="why" id="why" aria-labelledby="why-title">
+      <span class="tag">Why now</span>
+      <h2 id="why-title">Agents act on their own now. <span>The guardrails haven't caught up.</span></h2>
+      <p class="sub">Coding agents run shell commands, push code, call APIs, hold keys and spend money without a person watching each step. Most of them run with the same access as the person who started them. KALYPSO puts a checkpoint between each agent and everything it touches.</p>
+      <div class="who">
+        <article><h3>Developers</h3><p>Run Claude Code and other agents on real repositories without handing them your laptop, your keys or an open budget.</p></article>
+        <article><h3>Teams</h3><p>One set of rules, budgets and secrets per workspace, an audit log of every decision, and a shared instance on a server.</p></article>
+        <article><h3>Platform and security</h3><p>See every tool call, every outbound host and every secret use, and decide what agents may do before they do it.</p></article>
+      </div>
+    </section>
+
     <!-- Getting started, in three steps. -->
     <section class="steps" id="start" aria-labelledby="steps-title">
       <span class="tag">Get started</span>
@@ -255,6 +268,50 @@
         <li><b>Not a model.</b> Bring any provider, or run one locally.</li>
         <li><b>Not a replacement for your agent.</b> Claude Code runs inside it, under the same rules.</li>
       </ul>
+    </section>
+
+    <!-- How KALYPSO compares with the usual ways to run agents. -->
+    <section class="compare" id="compare" aria-labelledby="compare-title">
+      <span class="tag">Compared</span>
+      <h2 id="compare-title">Why not just run the agent?</h2>
+      <p class="sub">The usual ways to run a coding agent today, and what each one leaves to you.</p>
+      <div class="cmp" role="table" aria-label="KALYPSO compared with other ways to run agents">
+        <div role="row" class="head"><span role="columnheader"></span><span role="columnheader">Agent in your terminal</span><span role="columnheader">Dev container</span><span role="columnheader">Hosted sandbox</span><span role="columnheader">KALYPSO</span></div>
+        <div role="row"><span role="rowheader">Kept away from your files</span><span role="cell">No</span><span role="cell">Yes</span><span role="cell">Yes</span><span role="cell"><b>Yes</b></span></div>
+        <div role="row"><span role="rowheader">Model keys out of the agent's reach</span><span role="cell">No</span><span role="cell">Usually not</span><span role="cell">Usually not</span><span role="cell"><b>Yes</b></span></div>
+        <div role="row"><span role="rowheader">Every tool call checked first</span><span role="cell">Per-tool prompts</span><span role="cell">No</span><span role="cell">No</span><span role="cell"><b>Yes, by your rules</b></span></div>
+        <div role="row"><span role="rowheader">Outbound hosts checked</span><span role="cell">No</span><span role="cell">No</span><span role="cell">Varies</span><span role="cell"><b>Yes</b></span></div>
+        <div role="row"><span role="rowheader">Spend capped per agent or workspace</span><span role="cell">No</span><span role="cell">No</span><span role="cell">No</span><span role="cell"><b>Yes</b></span></div>
+        <div role="row"><span role="rowheader">Audit log of every decision</span><span role="cell">No</span><span role="cell">No</span><span role="cell">Varies</span><span role="cell"><b>Yes</b></span></div>
+        <div role="row"><span role="rowheader">Runs where</span><span role="cell">Your machine</span><span role="cell">Your machine</span><span role="cell">Their cloud</span><span role="cell"><b>Your machine or server</b></span></div>
+      </div>
+    </section>
+
+    <!-- Governance: what you control, and the record it leaves. -->
+    <section class="govern" id="govern" aria-labelledby="govern-title">
+      <div class="govern-copy">
+        <span class="tag">Governance</span>
+        <h2 id="govern-title">Govern your AI workspace. <span>Not just one agent.</span></h2>
+        <p class="sub">Each workspace has its own rules, keys, budget and record. Set them once, and every agent in it works inside them, whichever model or runtime it uses.</p>
+        <dl class="govern-list">
+          <div><dt>Rules</dt><dd>Block, ask or warn, for commands, files, hosts and tools. Scoped to the whole workspace or one sandbox. A model can judge the rules you write in plain words.</dd></div>
+          <div><dt>Approvals</dt><dd>Held calls wait in the Inbox, with a copy to Slack, Discord, Teams or ntfy. No answer in time means no.</dd></div>
+          <div><dt>Access</dt><dd>Secrets are granted per workspace or per agent, and model keys never enter a sandbox. Revoke a stand-in key and that agent is cut off.</dd></div>
+          <div><dt>Budgets</dt><dd>A monthly limit per workspace, caps per sandbox or key, an alert before the limit, and an option to refuse models with no known price.</dd></div>
+          <div><dt>Record</dt><dd>Every decision is in the audit log: allowed, denied, approved, each secret use and each outbound host.</dd></div>
+        </dl>
+      </div>
+      <div class="govern-log" role="img" aria-label="Example audit log: one call allowed, one waiting for approval, one blocked, one stopped at the budget cap">
+        <div class="gl-head"><span>Audit</span><span>workspace: work</span></div>
+        <ol>
+          <li><i class="ok">allow</i><b>coder</b><code>git push origin fix/flaky-test</code></li>
+          <li><i class="ok">allow</i><b>coder</b><code>GET registry.npmjs.org</code></li>
+          <li><i class="ask">ask</i><b>coder</b><code>curl https://paste.example.net</code></li>
+          <li><i class="no">block</i><b>reviewer</b><code>git push --force origin main</code></li>
+          <li><i class="ok">secret</i><b>deployer</b><code>GITHUB_TOKEN, as a file</code></li>
+          <li><i class="no">cap</i><b>research</b><code>monthly cap of $20 reached</code></li>
+        </ol>
+      </div>
     </section>
 
     <!-- Free model providers, from a maintained list. -->
@@ -330,7 +387,7 @@ docker compose logs kalypso | grep login</code></pre>
         <li data-os="windows"><svg class="i i-windows-logo" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M208,136H128a8,8,0,0,0-8,8v57.45a8,8,0,0,0,6.57,7.88l80,14.54A7.61,7.61,0,0,0,208,224a8,8,0,0,0,8-8V144A8,8,0,0,0,208,136Zm-8,70.41-64-11.63V152h64ZM96,136H32a8,8,0,0,0-8,8v40a8,8,0,0,0,6.57,7.87l64,11.64a8.54,8.54,0,0,0,1.43.13,8,8,0,0,0,8-8V144A8,8,0,0,0,96,136Zm-8,50.05-48-8.73V152H88ZM213.13,33.86a8,8,0,0,0-6.56-1.73l-80,14.55A8,8,0,0,0,120,54.55V112a8,8,0,0,0,8,8h80a8,8,0,0,0,8-8V40A8,8,0,0,0,213.13,33.86ZM200,104H136V61.22l64-11.63ZM101.13,54.22a8,8,0,0,0-6.56-1.73l-64,11.64A8,8,0,0,0,24,72v40a8,8,0,0,0,8,8H96a8,8,0,0,0,8-8V60.36A8,8,0,0,0,101.13,54.22ZM88,104H40V78.68L88,70Z"/></svg><div><b>Windows</b><span>10 and 11</span></div><a data-asset="exe" href="https://github.com/kalyppso/kalypso/releases/latest">.exe</a><a data-asset="msi" class="alt" href="https://github.com/kalyppso/kalypso/releases/latest">.msi</a></li>
         <li data-os="linux"><svg class="i i-linux-logo" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M229,214.25A8,8,0,0,1,217.76,213C216.39,211.27,184,169.86,184,88A56,56,0,0,0,72,88c0,81.86-32.37,123.27-33.75,125a8,8,0,0,1-12.51-10c.15-.2,7.69-9.9,15.13-28.74C47.77,156.8,56,127.64,56,88a72,72,0,0,1,144,0c0,39.64,8.23,68.8,15.13,86.28,7.48,18.94,15.06,28.64,15.14,28.74A8,8,0,0,1,229,214.25ZM100,88a12,12,0,1,0,12,12A12,12,0,0,0,100,88Zm68,12a12,12,0,1,0-12,12A12,12,0,0,0,168,100ZM99.58,128.84a8,8,0,0,0-7.15,14.31l32,16a7.94,7.94,0,0,0,7.15,0l32-16a8,8,0,0,0-7.16-14.31L128,143.05ZM128,176a54.07,54.07,0,0,0-47,28.11,8,8,0,1,0,14,7.78,37.35,37.35,0,0,1,66,0,8,8,0,0,0,14-7.78A54.07,54.07,0,0,0,128,176Z"/></svg><div><b>Linux</b><span>x86_64</span></div><a data-asset="appimage" href="https://github.com/kalyppso/kalypso/releases/latest">.AppImage</a><a data-asset="deb" class="alt" href="https://github.com/kalyppso/kalypso/releases/latest">.deb</a><a data-asset="rpm" class="alt" href="https://github.com/kalyppso/kalypso/releases/latest">.rpm</a></li>
       </ul>
-      <p class="fine"><a href="https://github.com/kalyppso/kalypso/issues/41">Roadmap</a> · <a href="https://github.com/kalyppso/kalypso/blob/main/docs/ARCHITECTURE.md">How it works</a> · <a href="docs/">Docs</a> · <a href="https://github.com/kalyppso/kalypso/releases">Changelog</a> · <a href="code-signing.html">Code signing policy</a></p>
+      <p class="fine"><a href="https://github.com/kalyppso/kalypso/issues/41">Roadmap</a> · <a href="https://github.com/kalyppso/kalypso/blob/main/docs/ARCHITECTURE.md">How it works</a> · <a href="docs/">Docs</a> · <a href="https://github.com/kalyppso/kalypso/releases">Changelog</a> · <a href="security.html">Security</a> · <a href="code-signing.html">Code signing policy</a></p>
     </section>
 
     <!-- 5. Five questions. -->
@@ -394,6 +451,7 @@ docker compose logs kalypso | grep login</code></pre>
         <a href="https://github.com/kalyppso/kalypso/blob/main/docs/ARCHITECTURE.md">Architecture</a>
         <a href="https://github.com/kalyppso/kalypso/issues/41">Roadmap</a>
         <a href="#faq">FAQ</a>
+        <a href="security.html">Security</a>
         <a href="code-signing.html">Code signing policy</a>
       </nav>
       <nav class="foot-col" aria-label="Open source">

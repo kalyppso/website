@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security · KALYPSO</title>
+  <meta name="description" content="What KALYPSO protects against, what it does not yet, and how to report a vulnerability.">
+  <meta name="color-scheme" content="dark light">
+  <script>try { var t = localStorage.getItem("theme"); } catch (e) {} document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");</script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .doc { max-width: 760px; margin: 0 auto; padding: 72px 24px 96px; }
+    .doc h1 { font-size: clamp(32px, 4vw, 44px); letter-spacing: -0.04em; line-height: 1.1; margin: 0 0 12px; }
+    .doc h2 { font-size: 22px; letter-spacing: -0.02em; margin: 48px 0 12px; }
+    .doc p, .doc li { color: var(--text-2); line-height: 1.65; }
+    .doc ul { padding-left: 20px; }
+    .doc a { color: var(--text); }
+    .doc .lede { font-size: 18px; }
+    .doc table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+    .doc th, .doc td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line-2); color: var(--text-2); vertical-align: top; }
+    .doc th { color: var(--text); font-weight: 500; }
+    .doc .credit { margin-top: 28px; padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 12px; color: var(--text-2); }
+    .back { display: inline-block; margin-bottom: 32px; color: var(--text-3); text-decoration: none; font-size: 14px; }
+    .back:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <main class="doc">
+    <a class="back" href="./">&larr; KALYPSO</a>
+    <h1>Security</h1>
+    <p class="lede">What KALYPSO protects against, what it doesn't yet, and how to tell us about a problem.</p>
+
+    <h2>Report a vulnerability</h2>
+    <p>Please report it privately through <a href="https://github.com/kalyppso/kalypso/security/advisories/new">GitHub's private vulnerability reporting</a>, not in a public issue. Include what you did, what happened, and the version. We'll confirm we've seen it, keep you updated while we fix it, and credit you in the advisory if you want.</p>
+
+    <h2>What every sandbox gets</h2>
+    <ul>
+      <li>One Docker or Podman container per agent, with a read-only root filesystem. Only <code>/work</code> is writable.</li>
+      <li>Every Linux capability dropped, <code>no-new-privileges</code>, the engine's seccomp profile, and limits on processes, memory and CPU where the engine supports them.</li>
+      <li>From the next release, everything in a sandbox runs as an unprivileged user (uid 10001), not root.</li>
+      <li>Its own network: none at all, only its workspace's network, or the internet through KALYPSO's egress proxy, which checks each host against your rules.</li>
+      <li>Model keys never enter the sandbox. The gateway adds them on the way out, and the sandbox holds a stand-in key that can be revoked.</li>
+      <li>Other secrets arrive as files in an in-memory folder, never in a prompt. If one shows up in a request to a model, the gateway hides it first.</li>
+      <li>Every tool call is checked against your rules before it runs, and every decision is written to the audit log.</li>
+    </ul>
+
+    <h2>What it protects against</h2>
+    <table>
+      <tr><th>Threat</th><th>What KALYPSO does</th></tr>
+      <tr><td>An agent leaks a model key</td><td>The key is never inside the sandbox.</td></tr>
+      <tr><td>An agent runs up costs</td><td>The gateway checks the budget before every request and stops at the cap.</td></tr>
+      <tr><td>An agent does something destructive</td><td>Rules block it, ask you, or flag it before it runs.</td></tr>
+      <tr><td>An agent reaches another workspace</td><td>Separate networks and vault keys per workspace; every app command checks the workspace.</td></tr>
+      <tr><td>An agent sends data somewhere new</td><td>Network modes, and the egress proxy's host rules for internet access.</td></tr>
+      <tr><td>A malicious skill or MCP server</td><td>Mounted read-only, run inside the sandbox, installed only after you confirm and see the source.</td></tr>
+    </table>
+
+    <h2>What it does not protect against yet</h2>
+    <ul>
+      <li><b>A kernel exploit.</b> Containers share the host's kernel. Stronger isolation (a microVM per sandbox) is planned.</li>
+      <li><b>Hosts you allow.</b> An agent with internet access can send what it reads to any host your rules let through. In internet mode, a host no rule mentions is allowed today; an "only listed hosts" mode is planned.</li>
+      <li><b>Commands you approve.</b> A command that gets a real secret runs code the agent may have written. Approve the command, not just the secret.</li>
+      <li><b>The model provider.</b> What your agents send to a model is seen by that provider. Use a local model to keep it on your machine.</li>
+    </ul>
+    <p>This work is tracked in the open in <a href="https://github.com/kalyppso/kalypso/issues/209">issue #209</a>. The full design is in the <a href="docs/reference/security/">security model</a> and the <a href="https://github.com/kalyppso/kalypso/blob/main/docs/ARCHITECTURE.md">architecture document</a>.</p>
+  </main>
+</body>
+</html>
