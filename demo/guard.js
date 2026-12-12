@@ -12,6 +12,9 @@
       prefs: { ambient: false },
       view: "overview",
     }));
+    // No spoken welcome or tour offer in the preview: it is a look around, not a first run.
+    localStorage.setItem("kalypso.welcome.v1", "done");
+    localStorage.setItem("kalypso.greet", "off");
   } catch (e) { /* storage blocked: the app shows its sign-in, which the guard also catches */ }
 
   let last = 0;

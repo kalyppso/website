@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="docker.css?v=26">
+  <link rel="stylesheet" href="docker.css?v=27">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -303,7 +303,7 @@
         </dl>
       </div>
       <div class="govern-log" role="img" aria-label="Example audit log: one call allowed, one waiting for approval, one blocked, one stopped at the budget cap">
-        <div class="gl-head"><span>Audit</span><span>workspace: work</span></div>
+        <div class="gl-head"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Audit</span><span>workspace: work</span></div>
         <ol>
           <li><i class="ok">allow</i><b>coder</b><code>git push origin fix/flaky-test</code></li>
           <li><i class="ok">allow</i><b>coder</b><code>GET registry.npmjs.org</code></li>
@@ -330,6 +330,7 @@
           <div class="fe fe-one" aria-hidden="true"><i></i><em>one-way link</em></div>
           <div class="fn fn-s"><b>releaser</b><span>Ask me before a deploy</span></div>
         </div>
+        <div class="mac"><div class="mac-bar"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mac-title">kx: messages between agents</span><span class="mac-pad" aria-hidden="true"></span></div>
         <ol class="flow-log">
           <li><span>kalypso</span><code>kx agent send coder "Fix the flaky login test"</code></li>
           <li><span>coder</span><code>kx link send reviewer "Review fix/flaky-login" --wait 600</code></li>
@@ -338,6 +339,7 @@
           <li><span>releaser</span><code>./deploy.sh production</code><i>held: waits for you in the Inbox</i></li>
           <li><span>reviewer</span><code>kx link send releaser "Ship it"</code><i>refused: no link</i></li>
         </ol>
+        </div>
       </div>
       <p class="fine">Set it up on the Agents and Links pages, or ask kalypso to do it. Every message goes through KALYPSO, so it shows in the audit log like any other call.</p>
     </section>
@@ -366,13 +368,14 @@
         <p class="sub">The same app without a window, in a container next to its own Docker engine. KALYPSO runs as a non-root user, and the engine only sees a folder of sockets. Sign in with a token; the session is a cookie that scripts can't read.</p>
         <p class="fine">On main now, in the next release.</p>
       </div>
-      <pre class="server-code"><code><span class="c"># on the server</span>
+      <div class="mac mac-server"><div class="mac-bar"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mac-title">sam@server: ~</span><span class="mac-pad" aria-hidden="true"></span></div>
+<pre class="server-code"><code><span class="c"># on the server</span>
 git clone https://github.com/kalyppso/kalypso
 cd kalypso
 docker compose up -d
 
 <span class="c"># the sign-in link</span>
-docker compose logs kalypso | grep login</code></pre>
+docker compose logs kalypso | grep login</code></pre></div>
     </section>
 
     <!-- 3. Three guarantees. -->
