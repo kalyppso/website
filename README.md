@@ -17,3 +17,13 @@ python3 -m http.server 8080
 ```
 
 Then open http://localhost:8080.
+
+## Docs
+
+`docs/` is a static export of [kalyppso/docs](https://github.com/kalyppso/docs), served at `/website/docs/`. After the docs change, export them again from that repo and replace the folder:
+
+```sh
+npx mint export --base-path /website/docs --output docs.zip
+rm -rf ../website/docs && unzip -q docs.zip -d ../website/docs
+rm -f ../website/docs/{serve.js,README.md,LICENSE,"Start Docs.bat","Start Docs.command"}
+```
