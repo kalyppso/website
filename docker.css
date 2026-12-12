@@ -785,7 +785,7 @@ html.dk:not(.white) {
   --ink: 236 236 240; color-scheme: dark;
 }
 html.dk:not(.white) body { background: var(--paper); }
-html.dk:not(.white) .band-dark { --bg: #161616; background: #161616; }
+html.dk:not(.white) .band-dark { --bg: var(--paper); background: var(--paper); }
 html.dk:not(.white) .btn.primary, html.dk:not(.white) .nav .btn.sm:not(.ghost) { color: #101010; }
 html.dk:not(.white) .oc-card { background: #1a1a1a; color: #f6f4ef; border-color: #2c2c2c; }
 html.dk:not(.white) .orbit-core { background: #f6f4ef; color: #101010; }
