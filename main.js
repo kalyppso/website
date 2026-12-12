@@ -569,10 +569,6 @@ if (reduce) document.querySelector(".wordmark")?.pauseAnimations?.();
   // warm paper in the light, the site's blue in the midtones, as the footer watermark.
   const site = document.documentElement.classList.contains("dk");
   const PAL = [[0, [16, 16, 16]], [0.35, [62, 61, 58]], [0.62, [138, 135, 128]], [0.85, [212, 208, 199]], [1, [255, 253, 250]]];
-  const white = () => document.documentElement.classList.contains("white");
-  // White mode: ink on paper, from a faint warm grey to near-black.
-  const PALW = [[0, [232, 229, 222]], [0.4, [176, 172, 164]], [0.75, [96, 94, 90]], [1, [28, 28, 28]]];
-  const palW = (l) => { l = Math.min(1, Math.max(0, l)); for (let i = 1; i < PALW.length; i++) if (l <= PALW[i][0]) { const [a, ca] = PALW[i - 1], [b, cb] = PALW[i]; return mix(ca, cb, (l - a) / (b - a)); } return PALW[PALW.length - 1][1]; };
   const pal = (l) => { l = Math.min(1, Math.max(0, l)); for (let i = 1; i < PAL.length; i++) if (l <= PAL[i][0]) { const [a, ca] = PAL[i - 1], [b, cb] = PAL[i]; return mix(ca, cb, (l - a) / (b - a)); } return PAL[PAL.length - 1][1]; };
 
   for (const cv of cards) {
@@ -607,15 +603,6 @@ if (reduce) document.querySelector(".wordmark")?.pauseAnimations?.();
           l *= 0.82 + 0.3 * Math.exp(-(((y / H) - (1.2 - py * 1.4)) ** 2) * 9);
           if (mx >= 0) { const d2 = (x - mx) ** 2 + (y - my) ** 2; l += 0.5 * Math.exp(-d2 / 2600); }
           // Every cell keeps a faint dot, so the grid reads as one surface; light grows it.
-          if (site && white()) {
-            // White: ink on paper, the painting's shadows in grey and near-black.
-            const dk = 1 - Math.min(1, l);
-            const r = r0 * (0.12 + 0.8 * dk ** 1.35);
-            const [cr, cg, cb] = palW(dk);
-            ctx.fillStyle = `rgb(${cr},${cg},${cb})`;
-            ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
-            continue;
-          }
           if (site) {
             const r = r0 * (0.2 + 0.8 * Math.min(1, l) ** 1.1);
             const [cr, cg, cb] = pal(0.18 + l * 0.85);
@@ -890,7 +877,7 @@ function makeOrb(el, size) {
   new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); }, { rootMargin: "400px 0px" }).observe(box);
   big.addEventListener?.("change", load);
   addEventListener("themechange", () => {
-    const poster = document.documentElement.classList.contains("white") ? "assets/tour-poster-paper.webp" : "assets/tour-poster.webp";
+    const poster = document.documentElement.classList.contains("white") ? "assets/tour-poster.webp" : "assets/tour-poster-paper.webp";
     $$("img, source", startBtn).forEach((el) => (el.tagName === "IMG" ? (el.src = poster) : (el.srcset = poster)));
     if (frame.src) { box.classList.remove("ready"); frame.addEventListener("load", () => box.classList.add("ready"), { once: true }); frame.contentWindow.location.reload(); }
   });

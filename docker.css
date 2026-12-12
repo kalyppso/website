@@ -724,16 +724,16 @@ html.dk .nav .nav-inner .btn.sm.ghost { background: transparent; border-color: c
 
 /* The live demo's window takes the app's own colours, so the title bar and the app read as one
    window, with macOS buttons and a soft shadow to lift it off the page. */
-html.dk .live { background: #101018; border-color: #26262e; box-shadow: 0 1px 2px rgba(16, 16, 24, .2), 0 30px 80px -30px rgba(16, 16, 24, .55); }
-html.dk .live-bar { background: #101018; border-bottom-color: #22222a; }
-html.dk .live-screen, html.dk .live-screen iframe, html.dk .live-start { background: #101018; }
+html.dk .live { background: #0c0c0c; border-color: #262626; box-shadow: 0 1px 2px rgba(0, 0, 0, .2), 0 30px 80px -30px rgba(0, 0, 0, .55); }
+html.dk .live-bar { background: #0c0c0c; border-bottom-color: #1f1f1f; }
+html.dk .live-screen, html.dk .live-screen iframe, html.dk .live-start { background: #0c0c0c; }
 html.dk .live-dots { gap: 8px; }
 html.dk .live-dots i { width: 12px; height: 12px; background: #ff5f57; }
 html.dk .live-dots i:nth-child(2) { background: #febc2e; }
 html.dk .live-dots i:nth-child(3) { background: #28c840; }
-html.dk.white .live { background: #f0f0f7; border-color: #dcdce4; box-shadow: 0 1px 2px rgba(30, 30, 50, .08), 0 30px 80px -30px rgba(30, 30, 50, .35); }
-html.dk.white .live-bar { background: #f0f0f7; border-bottom-color: #e0e0e8; }
-html.dk.white .live-screen, html.dk.white .live-screen iframe, html.dk.white .live-start { background: #f0f0f7; }
+html.dk.white .live { background: #fffdfa; border-color: #e6e2da; box-shadow: 0 1px 2px rgba(30, 28, 24, .08), 0 30px 80px -30px rgba(30, 28, 24, .35); }
+html.dk.white .live-bar { background: #fffdfa; border-bottom-color: #ece8e0; }
+html.dk.white .live-screen, html.dk.white .live-screen iframe, html.dk.white .live-start { background: #fffdfa; }
 html.dk.white .live-dots i { background: #ff5f57; }
 html.dk.white .live-dots i:nth-child(2) { background: #febc2e; }
 html.dk.white .live-dots i:nth-child(3) { background: #28c840; }
@@ -791,3 +791,24 @@ html.dk:not(.white) .oc-card { background: #1a1a1a; color: #f6f4ef; border-color
 html.dk:not(.white) .orbit-core { background: #f6f4ef; color: #101010; }
 html.dk:not(.white) .orbit-core img { filter: invert(1) !important; }
 html.dk:not(.white) .mac, html.dk:not(.white) .govern-log { box-shadow: 0 0 0 1px #262626, 0 24px 48px -24px rgba(0, 0, 0, .8); }
+
+/* Dark mode: the nav stays dark wherever you are on the page (the page itself is dark). */
+html.dk:not(.white) .nav-inner { background: rgba(12, 12, 12, 0.72) !important; border-color: #262626 !important; color: #f6f4ef; }
+html.dk:not(.white) .nav-inner .brand img { filter: none !important; }
+html.dk:not(.white) .nav .btn.sm:not(.ghost) { background: #f6f4ef !important; border-color: #f6f4ef !important; color: #101010 !important; }
+
+/* The app shows in the opposite mode to the page: light app on the dark page, dark app on the
+   white page. The demo frame takes the app's own Stone colours; the tab pictures swap the same way. */
+html.dk:not(.white) .live, html.dk:not(.white) .live-bar, html.dk:not(.white) .live-screen, html.dk:not(.white) .live-screen iframe, html.dk:not(.white) .live-start { background: #f0f0f7; }
+html.dk:not(.white) .live { border-color: #dcdce4; box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 30px 80px -30px rgba(0, 0, 0, .7); }
+html.dk:not(.white) .live-bar { border-bottom-color: #e0e0e8; color: #6c6c78; }
+html.dk:not(.white) .live-title { color: #101018; }
+html.dk.white .live, html.dk.white .live-bar, html.dk.white .live-screen, html.dk.white .live-screen iframe, html.dk.white .live-start { background: #101018; }
+html.dk.white .live { border-color: #26262e; box-shadow: 0 1px 2px rgba(16, 16, 24, .2), 0 30px 80px -30px rgba(16, 16, 24, .55); }
+html.dk.white .live-bar { border-bottom-color: #22222a; color: #8b8b96; }
+html.dk.white .live-title { color: #f6f4ef; }
+html.dk:not(.white) .show-main .show-shot .dk { display: none; }
+html.dk:not(.white) .show-main .show-shot .lt { display: block; }
+html.dk.white .show-main .show-shot .dk { display: block; }
+html.dk.white .show-main .show-shot .lt { display: none; }
+html.dk.white .use-img { background: #101010 !important; }
