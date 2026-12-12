@@ -2,17 +2,19 @@
    anything that would change something (typing, saving, starting, toggling) asks you to download. */
 (function () {
   let white = false;
-  try { white = parent !== window && parent.document.documentElement.classList.contains("white"); } catch (e) { /* not embedded */ }
+  // The app shows in the opposite mode to the page around it: dark on the white page, light on the dark one.
+  try { white = parent !== window && !parent.document.documentElement.classList.contains("white"); } catch (e) { /* not embedded */ }
   try {
     localStorage.setItem("kalypso.proto.v2", JSON.stringify({
       session: { name: "you", email: "you@example.com", provider: "email", linked: [], since: "2026-11-01" },
       appearance: white
         ? { theme: "custom", bg: "#fffdfa", text: "#101010", accent: "#101010", font: "geist", size: "default" }
-        : { theme: "custom", bg: "#101010", text: "#f6f4ef", accent: "#e9e6df", font: "geist", size: "default" },
+        : { theme: "custom", bg: "#0c0c0c", text: "#f6f4ef", accent: "#e9e6df", font: "geist", size: "default" },
       prefs: { ambient: false },
       view: "overview",
     }));
     // No spoken welcome or tour offer in the preview: it is a look around, not a first run.
+    localStorage.setItem("kalypso.style", "stone");
     localStorage.setItem("kalypso.welcome.v1", "done");
     localStorage.setItem("kalypso.greet", "off");
   } catch (e) { /* storage blocked: the app shows its sign-in, which the guard also catches */ }
