@@ -682,3 +682,21 @@ html.dk .govern-log code { color: #e8e8ea; overflow-wrap: anywhere; }
   html.dk .govern-log { position: static; margin-top: 0; }
   html.dk .govern-list > div { grid-template-columns: 1fr; gap: 6px; }
 }
+
+/* Why now, who it's for, and the comparison. */
+html.dk .who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--hair); }
+html.dk .who article { padding: 28px 32px; }
+html.dk .who article + article { border-left: 1px solid var(--hair); }
+html.dk .who h3 { margin: 0 0 8px; font-size: 19px; font-weight: 500; }
+html.dk .who p { margin: 0; color: var(--text-2); line-height: 1.55; }
+html.dk .cmp { border: 1px solid var(--hair); overflow-x: auto; }
+html.dk .cmp > div { display: grid; grid-template-columns: minmax(220px, 1.4fr) repeat(4, minmax(130px, 1fr)); gap: 16px; padding: 14px 24px; min-width: 820px; }
+html.dk .cmp > div + div { border-top: 1px solid var(--hair); }
+html.dk .cmp .head { font: 500 12px var(--mono); color: var(--text-3); }
+html.dk .cmp [role=cell] { color: var(--text-3); }
+html.dk .cmp [role=cell]:last-child, html.dk .cmp .head span:last-child { color: var(--text); }
+html.dk .cmp b { font-weight: 500; }
+@media (max-width: 900px) {
+  html.dk .who { grid-template-columns: 1fr; }
+  html.dk .who article + article { border-left: 0; border-top: 1px solid var(--hair); }
+}
