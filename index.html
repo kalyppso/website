@@ -240,12 +240,12 @@
       <h2 id="specs-title">What KALYPSO does, exactly.</h2>
       <p class="sub">The defaults every agent gets. Nothing to switch on.</p>
       <dl class="spec-list">
-        <div><dt>Sandbox</dt><dd>One Docker or Podman container per agent. Read-only root filesystem with only <code>/work</code> writable, every capability dropped, <code>no-new-privileges</code> and a seccomp profile.</dd></div>
+        <div><dt>Sandbox</dt><dd>One Docker or Podman container per agent. Read-only root filesystem with only <code>/work</code> writable, every capability dropped, <code>no-new-privileges</code> and the engine's seccomp profile.</dd></div>
         <div><dt>Network</dt><dd>Three modes. <i>Isolated</i>: none. <i>Namespace</i>: only its workspace's network. <i>Internet</i>: only through KALYPSO's egress proxy and your host allow-list.</dd></div>
         <div><dt>Model keys</dt><dd>Encrypted with XChaCha20-Poly1305, the master key in your OS keychain. Added at the gateway on the way out. The sandbox only holds a <code>kx_</code> stand-in that can be revoked.</dd></div>
         <div><dt>Other secrets</dt><dd>Delivered as files in <code>/run/kalypso/secrets</code>, never in a prompt. If one shows up in a model request, the gateway hides it first.</dd></div>
         <div><dt>Rules</dt><dd>Checked before every tool call. Block it, ask you, or warn. If KALYPSO can't answer, the answer is no.</dd></div>
-        <div><dt>Spend</dt><dd>Every token metered at the gateway. Monthly limits and caps per workspace or agent. At the cap, calls stop before they reach the provider.</dd></div>
+        <div><dt>Spend</dt><dd>Every token metered at the gateway. Monthly limits, and caps per workspace, sandbox or key. At the cap, calls stop before they reach the provider.</dd></div>
         <div><dt>Record</dt><dd>An audit log of every grant, denial and secret use, kept on your machine.</dd></div>
         <div><dt>Your data</dt><dd>One SQLite file in your app folder. No KALYPSO cloud, no account, no telemetry.</dd></div>
       </dl>
