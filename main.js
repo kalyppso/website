@@ -543,9 +543,6 @@ if (reduce) document.querySelector(".wordmark")?.pauseAnimations?.();
   const track = (el, fn) => new IntersectionObserver(([e]) => fn(e), { threshold: steps }).observe(el);
   // Where an element sits in the viewport: 0 entering at the bottom, 1 leaving at the top.
   const pos = (e) => { const r = e.boundingClientRect, h = e.rootBounds?.height || innerHeight; return Math.min(1, Math.max(0, (h - r.top) / (h + r.height))); };
-  const shot = $(".ask-shot");
-  // The tour fades in as it comes on screen, and out as it leaves.
-  if (shot) new IntersectionObserver(([e]) => shot.classList.toggle("seen", e.isIntersecting), { threshold: 0.25 }).observe(shot);
   // (The paintings used to follow the scroll with a passing light; redrawing them every step made scrolling stutter.)
   const sign = $(".foot-sign");
   if (sign) track(sign, (e) => sign.style.setProperty("--open", Math.min(1, e.intersectionRatio * 1.4).toFixed(3)));
@@ -642,24 +639,6 @@ if (reduce) document.querySelector(".wordmark")?.pauseAnimations?.();
     }
     addEventListener("themechange", () => { read(); ask(); });
   }
-})();
-
-/* The tour plays only on screen, and not at all with reduced motion (its first frame stays). */
-(function tour() {
-  const v = $(".ask-shot video");
-  if (!v) return;
-  const pick = () => {
-    const white = document.documentElement.classList.contains("white");
-    const src = white ? "assets/tour-paper.webm" : "assets/tour.webm", poster = white ? "assets/tour-poster-paper.webp" : "assets/tour-poster.webp";
-    if (v.getAttribute("src") === src) return;
-    const playing = !v.paused, t = v.currentTime;
-    v.poster = poster; v.src = src;
-    v.addEventListener("loadedmetadata", () => { try { v.currentTime = t; } catch (e) {} if (playing) v.play().catch(() => {}); }, { once: true });
-  };
-  pick();
-  addEventListener("themechange", pick);
-  if (reduce) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; return; }
-  new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.25 }).observe(v);
 })();
 
 /* ---------- The chat orb from the app: a ring of bars around an egg-shaped body ---------- */
