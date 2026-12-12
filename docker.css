@@ -412,7 +412,6 @@ html.dk .mac-lights i:nth-child(2) { background: #febc2e; }
 html.dk .mac-lights i:nth-child(3) { background: #28c840; }
 html.dk .mac-title { position: absolute; left: 50%; transform: translateX(-50%); font: 500 13px var(--font); color: #a1a1a6; letter-spacing: 0; }
 html.dk.white .ask-shot.mac { background: #fffdfa !important; border-color: rgba(0, 0, 0, 0.12) !important; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.15), 0 50px 120px -30px rgba(30, 28, 24, 0.4), 0 18px 40px -20px rgba(30, 28, 24, 0.25) !important; }
-html.dk.white .mac-bar { background: linear-gradient(#f3f2ef, #e9e8e4); border-bottom-color: #d6d4cf; }
 html.dk.white .mac-title { color: #6e6e73; }
 
 /* Open by design: one line, each fact in its own type. */
@@ -774,3 +773,21 @@ html.dk .orbit figcaption { max-width: 520px; text-align: center; color: var(--t
 @keyframes card-flip { 0%, 84% { transform: rotateY(0); } 100% { transform: rotateY(360deg); } }
 @media (max-width: 600px) { html.dk .oc-up { left: -22px; top: -22px; width: 44px; height: 44px; } html.dk .oc-card { border-radius: 11px; } html.dk .oc-card svg { width: 20px; height: 20px; } html.dk .orbit-core { width: 104px; padding: 14px 0 12px; } html.dk .orbit-core img { width: 44px; height: 44px; } }
 @media (prefers-reduced-motion: reduce) { html.dk .orbit-ring, html.dk .oc-up, html.dk .oc-card { animation: none; } }
+
+/* Dark mode is really dark: the whole page takes the night colours, not only the bands. */
+html.dk:not(.white) {
+  --paper: #0c0c0c; --paper-2: #161616; --night: #161616; --night-2: #1e1e1e;
+  --body: #b4b4b8; --hair: #262626;
+  --bg: var(--paper); --text: #f6f4ef; --text-2: #b4b4b8; --text-3: #85858c;
+  --line: var(--hair); --line-2: var(--hair); --line-3: #333;
+  --panel: #141414; --panel-2: #1a1a1a; --panel-3: #222;
+  --accent: #f6f4ef; --accent-fg: #101010; --vivid: #f6f4ef; --vivid-2: #ffffff;
+  --ink: 236 236 240; color-scheme: dark;
+}
+html.dk:not(.white) body { background: var(--paper); }
+html.dk:not(.white) .band-dark { --bg: #161616; background: #161616; }
+html.dk:not(.white) .btn.primary, html.dk:not(.white) .nav .btn.sm:not(.ghost) { color: #101010; }
+html.dk:not(.white) .oc-card { background: #1a1a1a; color: #f6f4ef; border-color: #2c2c2c; }
+html.dk:not(.white) .orbit-core { background: #f6f4ef; color: #101010; }
+html.dk:not(.white) .orbit-core img { filter: invert(1) !important; }
+html.dk:not(.white) .mac, html.dk:not(.white) .govern-log { box-shadow: 0 0 0 1px #262626, 0 24px 48px -24px rgba(0, 0, 0, .8); }
