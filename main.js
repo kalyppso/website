@@ -573,8 +573,8 @@ if (reduce) document.querySelector(".wordmark")?.pauseAnimations?.();
   const site = document.documentElement.classList.contains("dk");
   const PAL = [[0, [16, 16, 16]], [0.35, [62, 61, 58]], [0.62, [138, 135, 128]], [0.85, [212, 208, 199]], [1, [255, 253, 250]]];
   const white = () => document.documentElement.classList.contains("white");
-  // White mode: pale blue to a clear, bright blue, never navy or black.
-  const PALW = [[0, [226, 229, 252]], [0.4, [150, 166, 255]], [0.75, [82, 104, 255]], [1, [56, 80, 250]]];
+  // White mode: ink on paper, from a faint warm grey to near-black.
+  const PALW = [[0, [232, 229, 222]], [0.4, [176, 172, 164]], [0.75, [96, 94, 90]], [1, [28, 28, 28]]];
   const palW = (l) => { l = Math.min(1, Math.max(0, l)); for (let i = 1; i < PALW.length; i++) if (l <= PALW[i][0]) { const [a, ca] = PALW[i - 1], [b, cb] = PALW[i]; return mix(ca, cb, (l - a) / (b - a)); } return PALW[PALW.length - 1][1]; };
   const pal = (l) => { l = Math.min(1, Math.max(0, l)); for (let i = 1; i < PAL.length; i++) if (l <= PAL[i][0]) { const [a, ca] = PAL[i - 1], [b, cb] = PAL[i]; return mix(ca, cb, (l - a) / (b - a)); } return PAL[PAL.length - 1][1]; };
 
@@ -611,7 +611,7 @@ if (reduce) document.querySelector(".wordmark")?.pauseAnimations?.();
           if (mx >= 0) { const d2 = (x - mx) ** 2 + (y - my) ** 2; l += 0.5 * Math.exp(-d2 / 2600); }
           // Every cell keeps a faint dot, so the grid reads as one surface; light grows it.
           if (site && white()) {
-            // White: ink on paper, the painting's shadows in deep blue and near-black.
+            // White: ink on paper, the painting's shadows in grey and near-black.
             const dk = 1 - Math.min(1, l);
             const r = r0 * (0.12 + 0.8 * dk ** 1.35);
             const [cr, cg, cb] = palW(dk);
@@ -650,7 +650,7 @@ if (reduce) document.querySelector(".wordmark")?.pauseAnimations?.();
   if (!v) return;
   const pick = () => {
     const white = document.documentElement.classList.contains("white");
-    const src = white ? "assets/tour-paper.mp4" : "assets/tour.mp4", poster = white ? "assets/tour-poster-paper.webp" : "assets/tour-poster.webp";
+    const src = white ? "assets/tour-paper.webm" : "assets/tour.webm", poster = white ? "assets/tour-poster-paper.webp" : "assets/tour-poster.webp";
     if (v.getAttribute("src") === src) return;
     const playing = !v.paused, t = v.currentTime;
     v.poster = poster; v.src = src;
@@ -815,11 +815,11 @@ function makeOrb(el, size) {
   const ctx = cv.getContext("2d");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const WORD = "kalypso";
-  // A sweep from warm paper, through the site's blue, to silver.
+  // A sweep of greys: ink to silver in white mode, paper to silver on night.
   let STOPS;
   const stops = () => (STOPS = document.documentElement.classList.contains("white")
-    ? [[0, [60, 60, 66]], [0.38, [98, 116, 255]], [0.62, [75, 94, 252]], [1, [110, 114, 128]]]
-    : [[0, [233, 231, 225]], [0.38, [140, 150, 255]], [0.62, [75, 94, 252]], [1, [184, 189, 201]]]);
+    ? [[0, [40, 40, 40]], [0.38, [96, 94, 90]], [0.62, [140, 137, 130]], [1, [110, 110, 112]]]
+    : [[0, [233, 231, 225]], [0.38, [190, 187, 180]], [0.62, [140, 137, 130]], [1, [184, 185, 188]]]);
   stops();
   addEventListener("themechange", () => { stops(); build(); });
   const colorAt = (t) => {
@@ -1077,25 +1077,7 @@ function makeOrb(el, size) {
 })();
 
 /* ---------- The Product menu: a glass panel under the bar, on hover or click ---------- */
-(function mega() {
-  const btn = $(".nav-drop"), panel = $("#mega");
-  if (!btn || !panel) return;
-  const wrap = btn.closest(".nav-menu");
-  let t = 0;
-  const set = (open) => { clearTimeout(t); panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); document.documentElement.classList.toggle("mega-open", open); };
-  btn.addEventListener("click", () => set(panel.hidden));
-  if (matchMedia("(hover: hover)").matches) {
-    wrap.addEventListener("pointerenter", () => { clearTimeout(t); t = setTimeout(() => set(true), 80); });
-    wrap.addEventListener("pointerleave", () => { clearTimeout(t); t = setTimeout(() => set(false), 180); });
-  }
-  if (matchMedia("(hover: hover)").matches) {
-    panel.addEventListener("pointerenter", () => clearTimeout(t));
-    panel.addEventListener("pointerleave", () => { clearTimeout(t); t = setTimeout(() => set(false), 180); });
-  }
-  panel.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
-  document.addEventListener("pointerdown", (e) => { if (!panel.hidden && !wrap.contains(e.target) && !panel.contains(e.target)) set(false); });
-})();
+
 
 /* ---------- Smooth scrolling: the page glides to a stop instead of stepping ---------- */
 (function smoothScroll() {
