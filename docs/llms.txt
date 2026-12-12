@@ -1,0 +1,30 @@
+# KALYPSO
+
+> Run AI agents safely on your own machine: sandboxes, rules, an encrypted vault and a metered model gateway.
+
+## Docs
+
+- [Introduction](/website/docs/index): KALYPSO runs AI agents on your own machine, each in its own sandbox, with rules, a vault and a budget around every call.
+- [Install](/website/docs/get-started/install): Download the desktop app and set up a container engine for sandboxes.
+- [Quickstart: first agent](/website/docs/get-started/quickstart): From a fresh install to an agent working in a sandbox, in four steps.
+- [Namespaces](/website/docs/concepts/namespaces): Separate workspaces with their own network, keys, budget and rules. Nothing crosses between them.
+- [Sandboxes](/website/docs/concepts/sandboxes): Hardened containers where agents run, with three network modes.
+- [Gateway and model providers](/website/docs/concepts/gateway): A local proxy that every model call goes through. It adds the real key, meters the call and enforces budgets.
+- [Rules (policies)](/website/docs/concepts/rules): Plain-language policies checked before every tool call, outbound connection and secret request.
+- [Vault and secrets](/website/docs/concepts/vault): Encrypted secrets per namespace, with four scopes that decide who gets a value and how.
+- [Agents and crew](/website/docs/concepts/agents): Agents run in sandboxes on one of four runtimes, supervised and restarted by KALYPSO. kalypso, the master agent, manages the rest.
+- [Board and tasks](/website/docs/concepts/board): Queue work for an agent, have it checked automatically, and review the result.
+- [Links](/website/docs/concepts/links): Let one agent message another, and watch whether a remote address is reachable.
+- [Inbox](/website/docs/concepts/inbox): Approvals, failures, finished work and alerts in one place, and sent on to Slack, Discord, Teams, ntfy or a webhook.
+- [Memory](/website/docs/concepts/memory): Facts agents keep across runs, shared in the namespace or private to one agent, recalled on demand.
+- [Free model providers](/website/docs/guides/free-model-providers): Run agents on a free tier from Groq, OpenRouter, Google AI Studio, Cloudflare, OVH or Z.AI.
+- [Run Claude Code as a runtime](/website/docs/guides/claude-code): Run Claude Code itself, headless, in a sandbox, with KALYPSO's rules on every tool call.
+- [Server mode: run in a container](/website/docs/guides/server-mode): kalypso-server runs the KALYPSO core without a desktop window and serves the UI to your browser.
+- [Import MCP servers and skills](/website/docs/guides/mcp-and-skills): Give agents tools through MCP servers and know-how through SKILL.md files, from the Toolkit page.
+- [Budgets](/website/docs/guides/budgets): Cap what agents spend per namespace, agent or sandbox, per run, day or month. The gateway enforces it.
+- [kx CLI](/website/docs/reference/kx-cli): The commands agents use inside their sandbox to talk to KALYPSO: kx, kx-agent and kx-secret.
+- [Settings](/website/docs/reference/settings): Every section of Settings, what each option does, and where other settings live.
+- [Data and backups](/website/docs/reference/data): Where KALYPSO keeps its data, how backups and restores work, and what is pruned when.
+- [Architecture overview](/website/docs/reference/architecture): How the desktop app, the Rust core, sandboxes and the gateway fit together.
+- [Security model](/website/docs/reference/security): What KALYPSO protects against, how, and the limits you should know.
+- [Changelog](/website/docs/changelog): What changed in each release. Full notes are on GitHub Releases.
