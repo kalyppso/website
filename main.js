@@ -874,13 +874,6 @@ function makeOrb(el, size) {
     frame.addEventListener("load", () => box.classList.add("ready"), { once: true });
   };
   startBtn.addEventListener("click", load);
-  // Desktop or terminal: the same preview box, another page in it.
-  $$(".live-switch button", box).forEach((b) => b.addEventListener("click", () => {
-    $$(".live-switch button", box).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    frame.dataset.src = b.dataset.src;
-    if (frame.src) { box.classList.remove("ready"); frame.addEventListener("load", () => box.classList.add("ready"), { once: true }); frame.src = b.dataset.src; }
-    else load();
-  }));
   new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); }, { rootMargin: "400px 0px" }).observe(box);
   big.addEventListener?.("change", load);
   addEventListener("themechange", () => {
