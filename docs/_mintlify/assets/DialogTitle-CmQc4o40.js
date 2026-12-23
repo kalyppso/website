@@ -1,0 +1,1 @@
+import{a as e}from"./rolldown-runtime-BWaJ3C7D.js";import{Mr as t,Ti as n,d as r,li as i}from"./initial-vendor-DBaHg7Zb.js";var a=e(n(),1).forwardRef(function(e,n){let{render:a,className:o,style:s,id:c,...l}=e,u=r(),d=t(c);return u.useSyncedValueWithCleanup(`titleElementId`,d),i(`h2`,e,{ref:n,props:[{id:d},l]})});export{a as t};
