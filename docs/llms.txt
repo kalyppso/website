@@ -17,6 +17,9 @@
 - [Links](/website/docs/concepts/links): Let one agent message another, and watch whether a remote address is reachable.
 - [Inbox](/website/docs/concepts/inbox): Approvals, failures, finished work and alerts in one place, and sent on to Slack, Discord, Teams, ntfy or a webhook.
 - [Memory](/website/docs/concepts/memory): Facts agents keep across runs, shared in the namespace or private to one agent, recalled on demand.
+- [Playbooks: write your own workflow](/website/docs/guides/playbooks): A playbook is a way of working, written once, that KALYPSO runs the same way every time: phases, who does each one, and what has to pass before the next.
+- [In a terminal](/website/docs/guides/terminal): kalypso-tui is KALYPSO in a terminal: the same core, no window, so it works over SSH too.
+- [Debugger mode](/website/docs/guides/debugger): A debug sandbox and an agent with the tools to find a root cause from evidence: tracing, eBPF, packet capture, debuggers and compilers.
 - [Free model providers](/website/docs/guides/free-model-providers): Run agents on a free tier from Groq, OpenRouter, Google AI Studio, Cloudflare, OVH or Z.AI.
 - [Run Claude Code as a runtime](/website/docs/guides/claude-code): Run Claude Code itself, headless, in a sandbox, with KALYPSO's rules on every tool call.
 - [Server mode: run in a container](/website/docs/guides/server-mode): kalypso-server runs the KALYPSO core without a desktop window and serves the UI to your browser.

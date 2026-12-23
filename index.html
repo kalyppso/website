@@ -370,6 +370,43 @@ docker compose up -d
 docker compose logs kalypso | grep login</code></pre></div>
     </section>
 
+    <section class="server" id="terminal" aria-labelledby="terminal-title">
+      <div class="server-copy">
+        <span class="tag">In a terminal</span>
+        <h2 id="terminal-title">Run it in a terminal. <span>Over SSH too.</span></h2>
+        <p class="sub">kalypso-tui is the same core with no window. Chat with kalypso, answer approvals and agents' questions, and watch the crew, the Board, playbooks, proofs and spend. Vim keys, a command menu, themes, the mouse, and a terminal box in the same window.</p>
+        <p class="fine">On main now, in the next release. <a href="docs/guides/terminal">Terminal guide</a></p>
+      </div>
+      <div class="mac mac-server"><div class="mac-bar"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mac-title">kalypso-tui</span><span class="mac-pad" aria-hidden="true"></span></div>
+<pre class="server-code"><code><span class="c"># from the repository</span>
+cd kalypso/src-tauri
+cargo run --release --features tui --bin kalypso-tui
+
+<span class="c"># : for commands, ctrl-t for a shell, , for settings</span>
+:run bugfix the login test fails on main</code></pre></div>
+    </section>
+
+    <section class="server" id="playbooks" aria-labelledby="playbooks-title">
+      <div class="server-copy">
+        <span class="tag">Playbooks</span>
+        <h2 id="playbooks-title">Write your way of working once. <span>It runs the same way every time.</span></h2>
+        <p class="sub">A playbook is a Markdown file: roles, phases in order, and a gate each phase must pass, a command that has to exit 0, a yes or no from another agent, or your approval. Six are built in, including debug. Keep your own in a repository under .kalypso/playbooks.</p>
+        <p class="fine">On main now, in the next release. <a href="docs/guides/playbooks">Playbooks guide</a> · <a href="docs/guides/debugger">Debugger mode</a></p>
+      </div>
+      <div class="mac mac-server"><div class="mac-bar"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mac-title">.kalypso/playbooks/hotfix.md</span><span class="mac-pad" aria-hidden="true"></span></div>
+<pre class="server-code"><code>roles:
+  coder: { agent: coder }
+phases:
+  - id: reproduce
+    role: coder
+  - id: fix
+    role: coder
+    gate: { run: "sh repro.sh" }
+  - id: ship
+    role: coder
+    action: open_pr</code></pre></div>
+    </section>
+
     <!-- 3. Three guarantees. -->
     <section class="trust band-vivid" aria-labelledby="trust-title">
       <span class="tag light">Why KALYPSO</span>
