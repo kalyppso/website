@@ -816,11 +816,9 @@ html.dk.white .use-img { background: #101010 !important; }
 /* The hero art fades out toward the bottom instead of stopping at the hero's edge. */
 html.dk #kalypso { -webkit-mask-image: linear-gradient(#000 55%, transparent 100%); mask-image: linear-gradient(#000 55%, transparent 100%); }
 
-/* Desktop / Terminal switch in the preview's bar. */
-html.dk .live-switch { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid #2a2a2a; border-radius: 8px; }
-html.dk .live-switch button { font: inherit; font-size: 12px; color: #8b8a86; background: none; border: 0; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
-html.dk .live-switch button[aria-pressed="true"] { color: #f6f4ef; background: #222; }
-html.dk.white .live-switch { border-color: var(--hair); }
-html.dk.white .live-switch button[aria-pressed="true"] { color: #101010; background: #ece8e0; }
-html.dk:not(.white) .live-switch { border-color: #d6d6e0; }
-html.dk:not(.white) .live-switch button[aria-pressed="true"] { color: #101010; background: #dcdce6; }
+/* The terminal app's captures: always dark, like a terminal. */
+html.dk .term-live, html.dk .term-live .live-bar { background: #0e0e10 !important; border-color: #222226 !important; }
+html.dk .term-live .live-title { color: #f2f2f5 !important; }
+html.dk .term-live .live-hint a { color: #9a9aa3; }
+html.dk .term-frame { display: block; width: 100%; height: 720px; border: 0; background: #0e0e10; }
+@media (max-width: 900px) { html.dk .stage-term { display: none; } }

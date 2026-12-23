@@ -78,7 +78,7 @@
     <section class="stage" aria-label="KALYPSO, live">
       <div class="stage-head"><span class="tag">See it work</span><h2>One app for your whole crew. <span>This is the real thing. Click around.</span></h2></div>
       <div class="live" id="live">
-        <div class="live-bar"><span class="live-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="live-title">KALYPSO <em>sample data</em></span><span class="live-switch" role="group" aria-label="Which app"><button type="button" data-src="demo/index.html" aria-pressed="true">Desktop</button><button type="button" data-src="demo/tui.html" aria-pressed="false">Terminal</button></span><span class="live-hint">Look around. Anything you'd change asks you to download.</span></div>
+        <div class="live-bar"><span class="live-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="live-title">KALYPSO <em>sample data</em></span><span class="live-hint">Look around. Anything you'd change asks you to download.</span></div>
         <div class="live-screen">
           <iframe id="live-frame" data-src="demo/index.html" title="KALYPSO, the real app with sample data" tabindex="0"></iframe>
           <button class="live-start" id="live-start" type="button"><picture><source type="image/webp" srcset="assets/tour-poster-paper.webp"><img src="assets/tour-poster-paper.webp" alt="" width="1280" height="800" loading="lazy"></picture><span class="live-play">Open the live preview</span></button>
@@ -105,6 +105,14 @@
           <li><svg viewBox="0 0 24 24" role="img" aria-label="Jira"><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></svg></li>
           <li><svg viewBox="0 0 24 24" role="img" aria-label="Linear"><path d="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"/></svg></li>
       </ul>
+    </section>
+
+    <section class="stage stage-term" aria-label="kalypso-tui, captured">
+      <div class="stage-head"><span class="tag">In a terminal</span><h2>The same crew, from a terminal. <span>Captured from kalypso-tui. Pick a page.</span></h2></div>
+      <div class="live term-live">
+        <div class="live-bar"><span class="live-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="live-title">kalypso-tui <em>sample data</em></span><span class="live-hint"><a href="docs/guides/terminal">Terminal guide</a></span></div>
+        <iframe class="term-frame" src="demo/tui.html" title="kalypso-tui, captured with sample data" loading="lazy"></iframe>
+      </div>
     </section>
 
     <!-- Ask: one conversation that runs the others. -->
