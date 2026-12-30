@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How KALYPSO keeps agents from getting stuck · KALYPSO</title>
+  <meta name="description" content="The harness decides when a task is done. Agents show evidence, a stuck detector asks for new ideas, and every retry starts fresh with a note on what failed.">
+  <meta property="og:title" content="How KALYPSO keeps agents from getting stuck · KALYPSO">
+  <meta property="og:description" content="The harness decides when a task is done. Agents show evidence, a stuck detector asks for new ideas, and every retry starts fresh with a note on what failed.">
+  <meta property="og:image" content="https://kalyppso.github.io/website/assets/blog/spiral-smoke.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark light">
+  <script>/* Pick the theme before anything paints: your choice, else the system's. */
+    try { var t = localStorage.getItem("theme"); } catch (e) {}
+    document.documentElement.dataset.theme = "light"; document.documentElement.classList.add("dk");
+    try { if (localStorage.getItem("mode") === "white") document.documentElement.classList.add("white"); } catch (e) {}</script>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../docker.css?v=31">
+</head>
+<body class="blog-page">
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../" aria-label="KALYPSO home"><img src="../assets/mark.svg" alt="" width="30" height="30"><span>KALYPSO</span></a>
+      <span class="spacer"></span>
+      <a class="nav-link" href="../#layers">How it works</a>
+      <a class="nav-link" href="../#workflow">Workflows</a>
+      <a class="nav-link" href="../#govern">Governance</a>
+      <a class="nav-link" href="../#free">Models</a>
+      <a class="nav-link" href="../#faq">FAQ</a>
+      <a class="nav-link" href="./">Blog</a>
+      <a class="nav-link gh" href="https://github.com/kalyppso/kalypso"><svg class="i i-github-logo" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+      <button class="theme-btn" id="theme" type="button" aria-label="Switch theme"><svg class="i-moon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg><svg class="i-sun" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg></button>
+      <a class="btn sm ghost" href="../#download" data-dl>Download</a>
+      <a class="btn sm" href="../docs/">Docs</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post">
+      <header class="post-head with-art">
+        <div class="post-head-copy">
+          <a class="post-back" href="./">&larr; All posts</a>
+          <p class="post-meta"><span class="tag">Engineering</span><time datetime="2026-12-31">December 31, 2026</time></p>
+          <h1>How KALYPSO keeps agents from getting stuck</h1>
+          <p class="post-lead">The harness decides when a task is done. Agents show evidence, a stuck detector asks for new ideas, and every retry starts fresh with a note on what failed.</p>
+        </div>
+        <div class="post-cover post-art"><img src="../assets/blog/spiral-smoke.webp" alt="A glass spiral shell in smoky light" width="720" height="1280" loading="lazy" decoding="async"></div>
+      </header>
+      <div class="post-body">
+<p>Give a model a task and a shell, and three things go wrong. It stops early. It says it's done when it isn't. Or it runs the same failing command until its turns run out. Better prompts help a little. A harness that doesn't take the model's word for anything helps more.</p>
+<p>This is how KALYPSO's harness works in the next release, and the research behind each part.</p>
+<h2>The harness decides when a task is done</h2>
+<p>A Board task can carry a check command, such as <code>npm test</code>. When the agent answers, KALYPSO runs the check in the agent's sandbox, with a 10-minute limit. Exit 0 moves the task to review. Anything else sends it back, up to 3 attempts by default. The agent's own summary doesn't count either way. (More in <a href="task-checks.html">Done means the check passes</a>.)</p>
+<p>kalypso can give the steps of its own plans a check too: <code>kx-agent task … --verify "npm test"</code> works like a Board task's check, with 3 attempts.</p>
+<p>Huang et al. found that models struggle to correct their own reasoning without outside feedback, and sometimes get worse when they try (<a href="https://arxiv.org/abs/2310.01798">Large Language Models Cannot Self-Correct Reasoning Yet</a>, 2023). An exit code and the real output are outside feedback.</p>
+<h2>Evidence before success</h2>
+<p>When an agent that has been calling tools stops without calling another, the runner sends one message back: quote the command and output from this conversation that show the task is done, or call the next tool. An agent that has the evidence quotes it. One that doesn't usually goes back to work.</p>
+<h2>A stuck detector</h2>
+<p>The runner watches every tool call and its result, and fires on four patterns:</p>
+<ul>
+<li>the same action with the same result 3 times in a row;</li>
+<li>the same action failing with the same error 3 times (numbers such as times and process ids are ignored when errors are compared);</li>
+<li>two actions alternating over 6 steps;</li>
+<li>8 steps in a row that found nothing new.</li>
+</ul>
+<p>When it fires, the tool result gets a note: stop repeating this, write three different hypotheses for why it isn't working, pick one you haven't tried and test it. If the same pattern fires again, the note also suggests asking you with <code>kx-ask</code>. A status line in the transcript shows you it happened. Waiting on purpose, with <code>sleep</code>, <code>watch</code> or <code>tail -f</code>, doesn't count as a repeat.</p>
+<p>The patterns follow the stuck detector in OpenHands (<a href="https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-sdk/openhands/sdk/conversation/stuck_detector.py">stuck_detector.py</a>), which looks for repeated action and observation pairs, repeated errors, monologues and alternation. Ours fires a little sooner (3 repeats where OpenHands waits for 4), because the note asks for a new approach instead of ending the run.</p>
+<p>Below it sits the gateway's loop guard, which sees every agent on every model. On the 3rd identical tool call in a row, the call runs with a warning that the agent is repeating itself. On the 6th, with nothing in between, the call is refused and the agent is paused with a <code>stuck:</code> reason.</p>
+<h2>Notes and checkpoints</h2>
+<p>Each agent can keep notes in <code>notes.md</code> in its state folder, <code>/work/.kalypso/agents/&lt;id&gt;/</code>. The runner adds the last 2,000 characters of it to the end of every prompt, so a plan written at turn 3 is still in front of the model at turn 40, after old tool output has been cleared. The notes are recited each turn and never stored in the conversation, so they don't pile up.</p>
+<p>At a third and at two thirds of the turn limit, the runner asks the agent to list what is verified done, what is left, and whether its approach is working. If it isn't, change it now.</p>
+<p>Long tool output keeps its first third and last two thirds, and shell output keeps a rolling end, where errors and test summaries are. EnIGMA (<a href="https://arxiv.org/abs/2409.16165">Abramovich et al., 2024</a>) showed how much agents gain from tools shaped for how a model reads, long outputs condensed included.</p>
+<h2>Retries start fresh</h2>
+<p>When an attempt fails, the next one starts in a new conversation. Its brief carries a short note, <code>The last attempt failed: &lt;why&gt;</code>, with the end of what the agent said, or the check's output when a check failed. The new attempt keeps the lesson and drops the dead ends that led to it.</p>
+<p>That is the idea behind Reflexion (<a href="https://arxiv.org/abs/2303.11366">Shinn et al., 2023</a>): an agent that writes a short reflection on a failure and tries again with it reached 91% pass@1 on HumanEval, against 80% for GPT-4 on its own. Our note is mostly the real error, which is the part Huang et al. found helps.</p>
+<p>A retry after a reviewer's notes is different. It continues the same conversation, because the notes are about the work in it.</p>
+<h2>More attempts, each one checked</h2>
+<p>Large Language Monkeys (<a href="https://arxiv.org/abs/2407.21787">Brown et al., 2024</a>) found that more attempts keep paying off when something can check the answer. On SWE-bench Lite, one model went from 15.9% of issues solved with one sample to 56% with 250. Palisade Research (<a href="https://arxiv.org/abs/2412.02776">Turtayev et al., 2024</a>) took a plain agent loop to 95% on a high-school-level security benchmark, where earlier work had reported 29% and 72%, with prompting, tool use and multiple attempts.</p>
+<p>KALYPSO doesn't sample 250 times. It makes a few attempts, each different from the last, and lets the check pick the winner.</p>
+<h2>A plan with a check per step</h2>
+<p>Set a Task planner in Settings → Preferences, and before each attempt one call to that model writes 3 to 5 numbered steps, each with its own check. The brief carries them. The call is metered as <code>task planner</code> and skipped when no model can be reached or the budget says no.</p>
+<h2>More effort, then a different model</h2>
+<p>An agent on <code>auto</code> effort starts a task at the effort its rating picked. Any retry runs at high effort for agents set to auto, low or medium. After two failed attempts, the Escalation model takes over if the agent's runtime can run it. Turns per attempt caps one attempt: at the limit the runner stops, the attempt fails with the reason, and the next one starts fresh. Task planner, Escalation model and Turns per attempt are all off until you set them.</p>
+<h2>Which agents get what</h2>
+<p>The Board's side (checks, fresh retries, the planner, effort, escalation, the turn budget) works for every model agent. The runner's side (the evidence nudge, the stuck detector, notes and checkpoints) is in the runner for OpenAI-compatible models, local ones included, which need it most. Claude agents get the gateway's loop guard and see its warnings in their tool results. Their history is left to Claude's own SDK.</p>
+<h2>What we didn't do</h2>
+<p>No second model grades the agent's work on every turn. That doubles the cost and adds an opinion no better grounded than the first. The judge is an exit code.</p>
+<p>All of this is in <a href="https://github.com/kalyppso/kalypso/pull/238">pull request #238</a> and ships in the next release.</p>
+</div>
+      <footer class="post-more"><p>Keep reading</p><a class="post-next" href="forks-playbooks-servers.html"><span>Product · <time datetime="2026-12-30">December 30, 2026</time></span><b>Forks, playbooks, skills and servers</b></a><a class="post-next" href="memory.html"><span>Product · <time datetime="2026-12-02">December 2, 2026</time></span><b>How KALYPSO remembers</b></a></footer>
+    </article>
+  </main>
+
+  <footer class="site-foot band-dark">
+    <div class="wm" aria-hidden="true"><canvas id="wm"></canvas></div>
+    <div class="footer">
+      <div class="foot-brand">
+        <a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="24" height="24"><span>KALYPSO</span></a>
+        <p>Run AI agents safely, on your own machine.</p>
+        <a class="btn sm foot-cta" href="../#download" data-dl>Download</a>
+      </div>
+      <nav class="foot-col" aria-label="Product">
+        <b>Product</b>
+        <a href="../#ask">Ask</a>
+        <a href="../#layers">How it works</a>
+        <a href="../#download">Download</a>
+        <a href="https://github.com/kalyppso/kalypso/releases">Changelog</a>
+        <a href="./">Blog</a>
+      </nav>
+      <nav class="foot-col" aria-label="Resources">
+        <b>Resources</b>
+        <a href="https://github.com/kalyppso/kalypso/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+        <a href="https://github.com/kalyppso/kalypso/issues/41">Roadmap</a>
+        <a href="../#faq">FAQ</a>
+        <a href="../code-signing.html">Code signing policy</a>
+      </nav>
+      <nav class="foot-col" aria-label="Open source">
+        <b>Open source</b>
+        <a href="https://github.com/kalyppso/kalypso">GitHub</a>
+        <a href="https://github.com/kalyppso/kalypso/issues">Report an issue</a>
+      </nav>
+    </div>
+    <div class="foot-base"><span>&copy; 2026 KALYPSO. Open source under the <a href="https://github.com/kalyppso/kalypso/blob/main/LICENSE">MIT License</a>.</span><span>Built for people who let agents do real work.</span></div>
+  </footer>
+
+  <script src="../assets/vendor/lenis.min.js" defer></script>
+  <script src="../main.js?v=17" defer></script>
+  <script>/* The floating bar turns dark over the dark bands, like the reference. */
+    (function () {
+      var bands = document.querySelectorAll(".band-dark"), on = new Set();
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { e.isIntersecting ? on.add(e.target) : on.delete(e.target); });
+        document.documentElement.classList.toggle("nav-dark", on.size > 0);
+      }, { rootMargin: "-12px 0px -92% 0px" });
+      bands.forEach(function (b) { io.observe(b); });
+    })();</script>
+</body>
+</html>

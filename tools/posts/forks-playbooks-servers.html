@@ -1,0 +1,35 @@
+<p>Eight pieces of work landed together. Here is what each one does, with the setting names, so you can find them.</p>
+<h2>Forks</h2>
+<p>Press Fork on an agent's page, or Fork from here on one of your messages. KALYPSO copies the agent's settings and its conversation up to that turn into a new agent with a sandbox of its own: a copy of <code>/work</code>, or a fresh one. The fork gets its own gateway key and none of the parent's secrets.</p>
+<p>The fork dialog can give it a monthly cap of its own, next to the workspace budget. Review changes diffs its <code>/work</code> against the parent's and applies the files you pick. Compare shows both conversations from the fork point. Promote stops the parent, keeps it as <code>coder-archived</code>, and gives the fork the name <code>coder</code>.</p>
+<h2>Playbooks</h2>
+<p>A playbook can name a role it doesn't define. KALYPSO then makes the agent from <code>.kalypso/agents/&lt;role&gt;.md</code> in the repository, the same shape as a Claude Code subagent file: its prompt becomes the persona, and its <code>model:</code> is used unless it is a Claude Code alias. A subagent file can also be imported as an agent on any model, a skill or command as a skill, and <code>AGENTS.md</code> as an instruction every agent gets.</p>
+<p>You can skip the current phase from the run view. Its open tasks are cancelled, the run moves on, and the skip is in the audit log as <code>playbook.skip</code>. A run starts from the Playbooks page, a task's panel on the Board, or the command palette. The editor draws the phases beside the text, with each role, gate and loop back, as you type. Seven playbooks are built in: feature, bugfix, refactor, pr-review, research, debug and pentest.</p>
+<h2>Skills</h2>
+<p>Install skills from a folder on your computer or from any git URL, where <code>owner/repo</code> means GitHub. Every folder holding a <code>SKILL.md</code> is a skill, and every file in that folder goes with it: scripts, templates, reference notes. The README of the repository and of each skill is shown before anything is installed.</p>
+<p>An install from git is pinned to the commit it read. Check all for updates reads each source again, lists the skills that changed with a diff, and updates them one by one or all at once. Each agent can be handed up to 120 KB of skills.</p>
+<h2>Servers</h2>
+<p>The Servers page imports from <code>~/.ssh/config</code>, a CSV, and now an Ansible inventory, INI or YAML. Groups and their parents become tags, and ranges are expanded:</p>
+<pre><code>[prod]
+web[01:03].example.internal ansible_user=deploy
+
+[staging]
+stage01.example.internal</code></pre>
+<p>That file adds four servers, three tagged <code>prod</code>. A rule can target servers by name or tag, and every workspace starts with one: ask before running anything on <code>prod</code>. Host keys are pinned on first contact, and a changed key is refused before the login is sent.</p>
+<h2>Spending less</h2>
+<ul>
+<li>More tool output cleanup at the gateway: a fetched HTML page becomes its text, JSON results lose their whitespace, lockfiles and minified code become a placeholder with their size, and a result of 200 or more characters that repeats an earlier one becomes <code>[unchanged since turn N]</code>.</li>
+<li>Low effort first: an agent on <code>auto</code> starts a task at the effort its rating picked, and only a retry runs at high effort.</li>
+<li>Spend lists the most expensive runs of the last 30 days, with why: requests, the largest context, failed requests retried, loop guard pauses. It also shows the cost per completed Board task, failed attempts included.</li>
+<li>Reasoning models keep room for their output: 64K tokens on the Responses API, 25K otherwise, at most a quarter of the window.</li>
+</ul>
+<h2>Memory</h2>
+<p>A repository's <code>AGENTS.md</code> now reaches the prompt on every runtime, Claude Code included. Memory search by meaning runs on a small local model by default, offline. Settings → Preferences → Memory recall model can use a provider's embedding model instead, metered and budgeted like any call. If the provider fails, that search falls back to keyword search.</p>
+<h2>Quick decisions</h2>
+<p>Small questions, such as how hard a task is or whether an agent is stuck, go through one interface and come back with an answer and a confidence from 0 to 1. Every answer is logged with its model and cost. The Quick decisions switch in Settings turns them off, and then nothing is sent: tasks keep the model's default effort and only the fixed loop rule runs.</p>
+<h2>A first run that shows you around</h2>
+<p>The tour now outlines the Ask box, the Board, Rules, the Vault and Sandboxes, with a short note beside each. The crew the setup proposes gets the installed skills that suit each agent. Skip the setup and it creates nothing.</p>
+<h2>The terminal app caught up</h2>
+<p>kalypso-tui has all of the above. Press <code>f</code> on Crew, or type <code>:fork</code>, to fork; compare and promote from there. <code>s s</code> skips a phase, and <code>p</code> on the Board runs a playbook. <code>:skill-add</code>, <code>:skill-updates</code> and <code>:skill-update</code> manage skills, <code>i</code> on Servers imports a file, and <code>:decisions</code> shows the quick decisions log. A new Policies page lists the rules, with server names and tags. The <a href="../docs/guides/terminal">terminal guide</a> has every key.</p>
+<p>Agents also finish more often now. That one got <a href="agents-finish.html">its own post</a>.</p>
+<p>It's all in <a href="https://github.com/kalyppso/kalypso/pull/238">pull request #238</a> and ships in the next release.</p>

@@ -10,6 +10,8 @@
 <p>Stores like this tend to fill up with near-copies: "the API runs on port 8080", then "the API runs on port 8081". When an agent saves something that mostly matches a memory it can already see, KALYPSO updates that memory instead of adding another. Facts that change stay one fact.</p>
 <h2>You can see all of it</h2>
 <p>The new Memory page lists everything, shared and private: search it, filter by agent, edit a line or delete it. Every change is in the audit log with who made it. If you'd rather agents kept nothing, one switch in Chat settings turns memory off for all of them.</p>
-<h2>What's next</h2>
-<p>Keyword search can't connect "how do we ship" to "releases go through the tag workflow". The next step is search by meaning, with a small embedding model that runs on your machine, offline, merged with keyword search so exact names still win. The design borrows from the tiered context in OpenViking and the update rules in Mem0, kept inside KALYPSO so nothing leaves your computer.</p>
+<h2>Search by meaning</h2>
+<p>Keyword search can't connect "how do we ship" to "releases go through the tag workflow". So recall also searches by meaning, with a small embedding model that runs on your machine, offline, and merges the two rankings so exact names still win. If you'd rather use a provider's embedding model, pick it in Settings → Preferences → Memory recall model; those calls are metered and budgeted like any other. The design borrows from the tiered context in OpenViking and the update rules in Mem0.</p>
+<h2>The repository's own instructions</h2>
+<p>A repository's <code>AGENTS.md</code> reaches every agent's prompt, on every runtime. <code>CLAUDE.md</code> is read by Claude agents, and the runner for other models adds it too.</p>
 <p>Memory is part of KALYPSO 1.0. You can follow the work on <a href="https://github.com/kalyppso/kalypso/issues/129">GitHub</a>.</p>

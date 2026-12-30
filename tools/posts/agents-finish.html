@@ -1,0 +1,39 @@
+<p>Give a model a task and a shell, and three things go wrong. It stops early. It says it's done when it isn't. Or it runs the same failing command until its turns run out. Better prompts help a little. A harness that doesn't take the model's word for anything helps more.</p>
+<p>This is how KALYPSO's harness works in the next release, and the research behind each part.</p>
+<h2>The harness decides when a task is done</h2>
+<p>A Board task can carry a check command, such as <code>npm test</code>. When the agent answers, KALYPSO runs the check in the agent's sandbox, with a 10-minute limit. Exit 0 moves the task to review. Anything else sends it back, up to 3 attempts by default. The agent's own summary doesn't count either way. (More in <a href="task-checks.html">Done means the check passes</a>.)</p>
+<p>kalypso can give the steps of its own plans a check too: <code>kx-agent task … --verify "npm test"</code> works like a Board task's check, with 3 attempts.</p>
+<p>Huang et al. found that models struggle to correct their own reasoning without outside feedback, and sometimes get worse when they try (<a href="https://arxiv.org/abs/2310.01798">Large Language Models Cannot Self-Correct Reasoning Yet</a>, 2023). An exit code and the real output are outside feedback.</p>
+<h2>Evidence before success</h2>
+<p>When an agent that has been calling tools stops without calling another, the runner sends one message back: quote the command and output from this conversation that show the task is done, or call the next tool. An agent that has the evidence quotes it. One that doesn't usually goes back to work.</p>
+<h2>A stuck detector</h2>
+<p>The runner watches every tool call and its result, and fires on four patterns:</p>
+<ul>
+<li>the same action with the same result 3 times in a row;</li>
+<li>the same action failing with the same error 3 times (numbers such as times and process ids are ignored when errors are compared);</li>
+<li>two actions alternating over 6 steps;</li>
+<li>8 steps in a row that found nothing new.</li>
+</ul>
+<p>When it fires, the tool result gets a note: stop repeating this, write three different hypotheses for why it isn't working, pick one you haven't tried and test it. If the same pattern fires again, the note also suggests asking you with <code>kx-ask</code>. A status line in the transcript shows you it happened. Waiting on purpose, with <code>sleep</code>, <code>watch</code> or <code>tail -f</code>, doesn't count as a repeat.</p>
+<p>The patterns follow the stuck detector in OpenHands (<a href="https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-sdk/openhands/sdk/conversation/stuck_detector.py">stuck_detector.py</a>), which looks for repeated action and observation pairs, repeated errors, monologues and alternation. Ours fires a little sooner (3 repeats where OpenHands waits for 4), because the note asks for a new approach instead of ending the run.</p>
+<p>Below it sits the gateway's loop guard, which sees every agent on every model. On the 3rd identical tool call in a row, the call runs with a warning that the agent is repeating itself. On the 6th, with nothing in between, the call is refused and the agent is paused with a <code>stuck:</code> reason.</p>
+<h2>Notes and checkpoints</h2>
+<p>Each agent can keep notes in <code>notes.md</code> in its state folder, <code>/work/.kalypso/agents/&lt;id&gt;/</code>. The runner adds the last 2,000 characters of it to the end of every prompt, so a plan written at turn 3 is still in front of the model at turn 40, after old tool output has been cleared. The notes are recited each turn and never stored in the conversation, so they don't pile up.</p>
+<p>At a third and at two thirds of the turn limit, the runner asks the agent to list what is verified done, what is left, and whether its approach is working. If it isn't, change it now.</p>
+<p>Long tool output keeps its first third and last two thirds, and shell output keeps a rolling end, where errors and test summaries are. EnIGMA (<a href="https://arxiv.org/abs/2409.16165">Abramovich et al., 2024</a>) showed how much agents gain from tools shaped for how a model reads, long outputs condensed included.</p>
+<h2>Retries start fresh</h2>
+<p>When an attempt fails, the next one starts in a new conversation. Its brief carries a short note, <code>The last attempt failed: &lt;why&gt;</code>, with the end of what the agent said, or the check's output when a check failed. The new attempt keeps the lesson and drops the dead ends that led to it.</p>
+<p>That is the idea behind Reflexion (<a href="https://arxiv.org/abs/2303.11366">Shinn et al., 2023</a>): an agent that writes a short reflection on a failure and tries again with it reached 91% pass@1 on HumanEval, against 80% for GPT-4 on its own. Our note is mostly the real error, which is the part Huang et al. found helps.</p>
+<p>A retry after a reviewer's notes is different. It continues the same conversation, because the notes are about the work in it.</p>
+<h2>More attempts, each one checked</h2>
+<p>Large Language Monkeys (<a href="https://arxiv.org/abs/2407.21787">Brown et al., 2024</a>) found that more attempts keep paying off when something can check the answer. On SWE-bench Lite, one model went from 15.9% of issues solved with one sample to 56% with 250. Palisade Research (<a href="https://arxiv.org/abs/2412.02776">Turtayev et al., 2024</a>) took a plain agent loop to 95% on a high-school-level security benchmark, where earlier work had reported 29% and 72%, with prompting, tool use and multiple attempts.</p>
+<p>KALYPSO doesn't sample 250 times. It makes a few attempts, each different from the last, and lets the check pick the winner.</p>
+<h2>A plan with a check per step</h2>
+<p>Set a Task planner in Settings → Preferences, and before each attempt one call to that model writes 3 to 5 numbered steps, each with its own check. The brief carries them. The call is metered as <code>task planner</code> and skipped when no model can be reached or the budget says no.</p>
+<h2>More effort, then a different model</h2>
+<p>An agent on <code>auto</code> effort starts a task at the effort its rating picked. Any retry runs at high effort for agents set to auto, low or medium. After two failed attempts, the Escalation model takes over if the agent's runtime can run it. Turns per attempt caps one attempt: at the limit the runner stops, the attempt fails with the reason, and the next one starts fresh. Task planner, Escalation model and Turns per attempt are all off until you set them.</p>
+<h2>Which agents get what</h2>
+<p>The Board's side (checks, fresh retries, the planner, effort, escalation, the turn budget) works for every model agent. The runner's side (the evidence nudge, the stuck detector, notes and checkpoints) is in the runner for OpenAI-compatible models, local ones included, which need it most. Claude agents get the gateway's loop guard and see its warnings in their tool results. Their history is left to Claude's own SDK.</p>
+<h2>What we didn't do</h2>
+<p>No second model grades the agent's work on every turn. That doubles the cost and adds an opinion no better grounded than the first. The judge is an exit code.</p>
+<p>All of this is in <a href="https://github.com/kalyppso/kalypso/pull/238">pull request #238</a> and ships in the next release.</p>
