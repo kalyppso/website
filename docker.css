@@ -1018,3 +1018,13 @@ html.dk .mac .copy { margin-left: auto; height: 26px; padding: 0 10px; border: 1
 html.dk .mac .copy:hover { background: rgba(255, 255, 255, .06); color: #ececef; }
 html.dk .mac .copy:active { transform: scale(0.97); }
 html.dk .mac-server .server-code code { white-space: pre-wrap; word-break: break-all; }
+
+/* ---------- Detector pass (impeccable): contrast, solid headings, wrapping ---------- */
+html.dk .ask-copy h2 b { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--text-3); }
+html.dk .tui { --t-3fg: #8e8e98; }
+html.dk .live-title em { color: #66655f; }
+html.dk.white .live-title em { color: #9a9993; }
+html.dk .pill b { font-size: 11px; }
+html.dk li, html.dk dd, html.dk td { text-wrap: pretty; }
+html.dk .tui-msg p { max-width: 68ch; }
+html.dk.dk .live.tui .live-title em { color: var(--t-3fg); }
