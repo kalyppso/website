@@ -1095,3 +1095,13 @@ function makeOrb(el, size) {
   // The chat plays in once, the first time it scrolls into view.
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { root.classList.add("seen"); o.disconnect(); } }, { threshold: 0.35 }).observe(root);
 })();
+
+/* Copy buttons: copy their data-copy text and say so for a moment. */
+document.querySelectorAll("[data-copy]").forEach((b) => {
+  const label = b.textContent;
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; }
+    catch { b.textContent = "Copy failed"; }
+    setTimeout(() => { b.textContent = label; }, 1600);
+  });
+});

@@ -1006,3 +1006,15 @@ html.dk.dk .live.tui { border-color: #2a2a31; }
 html.dk.dk .live.tui .live-bar { border-bottom-color: var(--t-line); color: var(--t-3fg); }
 html.dk.dk .live.tui .live-title { color: var(--t-fg); }
 html.dk.dk .live.tui .live-dots i { background: #2c2c33; }
+/* The KX mark from the terminal app's status panel: its block letters as squares, with the shadow and the glint. */
+html.dk .tui-kx { display: block; width: 116px; height: auto; margin: 0 0 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  html.dk .tui-kx-glint { animation: kx-glint 6s cubic-bezier(0.77, 0, 0.175, 1) infinite; transform: skewX(-20deg); }
+}
+@keyframes kx-glint { 0% { transform: translateX(0) skewX(-20deg); } 30%, 100% { transform: translateX(150px) skewX(-20deg); } }
+/* Copy buttons in the code windows. */
+html.dk .mac .copy { margin-left: auto; height: 26px; padding: 0 10px; border: 1px solid #2f2f36; border-radius: 6px; background: transparent; color: #a1a1aa;
+  font: 500 12px var(--font); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease); }
+html.dk .mac .copy:hover { background: rgba(255, 255, 255, .06); color: #ececef; }
+html.dk .mac .copy:active { transform: scale(0.97); }
+html.dk .mac-server .server-code code { white-space: pre-wrap; word-break: break-all; }
