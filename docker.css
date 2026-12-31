@@ -433,7 +433,6 @@ html.dk .blog-head h1 { font-size: clamp(42px, 5.4vw, 72px); }
 html.dk .blog-head .sub { font-size: 19px; color: var(--text-2); max-width: 52ch; margin: 0; }
 html.dk .blog-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 24px !important; }
 html.dk .post-card { display: flex; flex-direction: column; border: 1px solid var(--hair); border-radius: 16px; overflow: hidden; color: inherit; text-decoration: none; background: var(--paper); transition: border-color 0.25s, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
-html.dk .post-card:hover { border-color: #101010; transform: translateY(-2px); }
 html.dk .post-card.featured { grid-column: 1 / -1; flex-direction: row; }
 html.dk .post-card.featured .post-cover { flex: 1.2; aspect-ratio: auto; min-height: 360px; }
 html.dk .post-card.featured .post-card-copy { flex: 1; align-self: center; padding: 40px; }
@@ -494,11 +493,9 @@ html.dk .closer { display: grid !important; grid-template-columns: minmax(0, 1fr
 html.dk .closer-copy { display: grid; gap: 28px; }
 html.dk .closer-art { margin: 0; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3; }
 html.dk .closer-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
-html.dk .closer-art:hover img { transform: scale(1.04); }
 @media (max-width: 860px) { html.dk .closer { grid-template-columns: 1fr !important; } }
 /* Blog covers: the shell artwork. */
 html.dk .post-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
-html.dk .post-card:hover .post-cover img { transform: scale(1.03); }
 
 /* Fixes: the logo on pages in folders, the menu as its own glass layer, the row on one line. */
 html.dk[data-theme="light"] img[src*="assets/mark"] { filter: invert(1); }
@@ -587,7 +584,6 @@ html.dk .blog-feature .post-cover { aspect-ratio: 16 / 10; border-radius: 14px; 
 html.dk .blog-feature h2 { font-size: clamp(28px, 3vw, 40px); font-weight: 400; letter-spacing: -0.025em; line-height: 1.12; margin: 14px 0 14px; }
 html.dk .blog-feature-copy > p:not(.post-meta) { color: var(--text-2); line-height: 1.6; margin: 0 0 22px; }
 html.dk .blog-read { font-size: 14px; font-weight: 500; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
-html.dk .blog-feature:hover .post-cover img, html.dk .blog-row:hover .post-cover img { transform: scale(1.03); }
 html.dk .blog-rows { list-style: none; margin: 0; padding: 0; }
 html.dk .blog-rows li { border-bottom: 1px solid var(--hair); }
 html.dk .blog-row { display: grid; grid-template-columns: 190px minmax(0, 1fr) 112px; gap: 32px; align-items: center; padding: 28px 0; color: inherit; text-decoration: none; }
@@ -679,7 +675,6 @@ html.dk .cmp b { font-weight: 500; }
 /* Free models as cards, with each provider's mark. */
 html.dk .free-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 html.dk .free-cards > li > a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 24px; border: 1px solid var(--hair); border-radius: 14px; color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
-html.dk .free-cards > li > a:hover { border-color: var(--text-3); transform: translateY(-2px); }
 html.dk .fc-logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--night); color: #fffdfa; margin-bottom: 6px; }
 html.dk .fc-logo svg { width: 22px; height: 22px; }
 html.dk .mono-mark { font: 600 22px/1 var(--mono); }
@@ -764,7 +759,6 @@ html.dk .oc-up { position: absolute; left: -30px; top: -30px; width: 60px; heigh
 html.dk .r-in .oc-up { animation-duration: 60s; animation-direction: normal; }
 html.dk .oc-card { display: grid; place-items: center; width: 100%; height: 100%; border: 1px solid var(--hair); border-radius: 14px; background: #fffdfa; color: #101010; box-shadow: 0 12px 28px -16px rgba(16, 16, 16, .35); animation: card-flip 9s cubic-bezier(.65, 0, .35, 1) infinite; animation-delay: var(--d); transition: transform .25s; }
 html.dk .oc-card svg { width: 26px; height: 26px; }
-html.dk .oc-card:hover { animation-play-state: paused; transform: scale(1.12); }
 html.dk .orbit-core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 8px; width: 148px; padding: 22px 0 18px; border-radius: 26px; background: var(--night); color: #fffdfa; box-shadow: 0 24px 60px -24px rgba(16, 16, 16, .6); }
 html.dk .orbit-core img, html.dk[data-theme="light"] .orbit-core img[src*="assets/mark"] { filter: none; }
 html.dk .orbit-core b { font: 500 13px var(--mono); letter-spacing: .1em; }
@@ -820,5 +814,207 @@ html.dk #kalypso { -webkit-mask-image: linear-gradient(#000 55%, transparent 100
 html.dk .term-live, html.dk .term-live .live-bar { background: #0e0e10 !important; border-color: #222226 !important; }
 html.dk .term-live .live-title { color: #f2f2f5 !important; }
 html.dk .term-live .live-hint a { color: #9a9aa3; }
-html.dk .term-frame { display: block; width: 100%; height: 720px; border: 0; background: #0e0e10; }
-@media (max-width: 900px) { html.dk .stage-term { display: none; } }
+
+/* Hover motion only where there is a real pointer: a tap on a phone fires a sticky hover. */
+@media (hover: hover) and (pointer: fine) {
+  html.dk .post-card:hover { border-color: #101010; transform: translateY(-2px); }
+  html.dk .closer-art:hover img { transform: scale(1.04); }
+  html.dk .post-card:hover .post-cover img { transform: scale(1.03); }
+  html.dk .blog-feature:hover .post-cover img, html.dk .blog-row:hover .post-cover img { transform: scale(1.03); }
+  html.dk .free-cards > li > a:hover { border-color: var(--text-3); transform: translateY(-2px); }
+  html.dk .oc-card:hover { animation-play-state: paused; transform: scale(1.12); }
+  .use:hover { transform: translateY(-2px); }
+}
+/* Press feedback on everything clickable that moves nowhere else. */
+html.dk .post-card:active, html.dk .free-cards > li > a:active, html.dk .theme-btn:active { transform: scale(0.98); }
+/* The portrait's size before main.js measures it, so the hero doesn't jump on slow phones. */
+html.dk .hero .portrait { aspect-ratio: 790 / 1090; }
+
+/* ---------- Component pass (2026-12-31): shadcn/ui sizing and states, Vercel interface guidelines ----------
+   One radius scale (6/8/12), quiet outline borders instead of full-contrast ones, one primary action per
+   group, sentence-case labels, balanced headings, visible focus. Kalypso and the hero art are untouched. */
+html.dk { --r-sm: 6px; --r-md: 8px; --r-lg: 12px; --ring: color-mix(in srgb, var(--text) 45%, transparent); }
+
+/* Type: no widows in headings, no orphans in paragraphs, digits that line up. */
+html.dk h1, html.dk h2, html.dk h3 { text-wrap: balance; }
+html.dk p, html.dk .sub, html.dk .lede { text-wrap: pretty; }
+html.dk .stat, html.dk .compare td, html.dk .compare th, html.dk .free-list { font-variant-numeric: tabular-nums; }
+
+/* Section labels: a small muted line in sentence case, no square marker. */
+html.dk .tag { font: 500 13px/1.5 var(--font); letter-spacing: 0; text-transform: none; color: var(--text-3); opacity: 1; }
+html.dk .tag::before { display: none; }
+
+/* Buttons: 40px in the page, 36px in the bar; outline buttons get a subtle border and a hover fill. */
+html.dk .btn { height: 40px; padding: 0 16px; border-radius: var(--r-md); font-size: 14.5px; font-weight: 500; gap: 8px;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 160ms var(--ease); }
+html.dk .btn:not(.primary) { border-color: var(--line-3, var(--hair)); }
+html.dk .btn:not(.primary):hover { background: color-mix(in srgb, var(--text) 7%, transparent); border-color: var(--text-3); }
+html.dk .btn:active { transform: scale(0.97); }
+
+/* The bar: plain links, a ghost GitHub and theme button, and Download as the one filled action. */
+html.dk .nav .nav-link { font-size: 14px; padding: 6px 10px; border-radius: var(--r-sm); opacity: 0.85;
+  transition: background-color 150ms ease, opacity 150ms ease; }
+html.dk .nav .nav-link:hover { opacity: 1; background: color-mix(in srgb, currentColor 8%, transparent); }
+html.dk .nav .gh { height: 36px; border: 0; border-radius: var(--r-md); }
+html.dk .nav .theme-btn { border-color: transparent; border-radius: var(--r-md); }
+html.dk .nav .theme-btn:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+html.dk .nav .btn.sm { height: 36px; padding: 0 14px; border-radius: var(--r-md); font-size: 14px; font-weight: 500; }
+html.dk .nav .btn.sm.ghost { background: var(--vivid) !important; border-color: var(--vivid) !important; color: var(--accent-fg, #fff) !important; }
+html.dk.dk .nav .nav-inner .btn.sm:not(.ghost) { background: transparent !important; border-color: transparent !important; color: inherit !important; }
+html.dk.dk .nav .nav-inner .btn.sm:not(.ghost):hover { background: color-mix(in srgb, currentColor 8%, transparent) !important; }
+
+/* Download: each format is a real button; the one for your system is filled. */
+html.dk .oses a { font: 500 13px var(--font); padding: 0 12px; height: 32px; display: inline-flex; align-items: center;
+  border-radius: var(--r-sm); transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+html.dk .oses a:hover { background: color-mix(in srgb, var(--text) 7%, transparent); }
+html.dk .oses li.mine { outline: 1px solid var(--text-3); outline-offset: -1px; }
+html.dk .oses li.mine b::after { content: "Your system"; font: 500 11px/1.4 var(--font); padding: 1px 6px; border: 1px solid var(--line-3, var(--hair)); border-radius: var(--r-sm); }
+
+/* The three promises: cards with a border, the headings on one line across the row. */
+html.dk .band-vivid .three article { background: var(--panel, rgba(255,255,255,.06)) !important; border: 1px solid var(--line-3, var(--hair)) !important; border-radius: var(--r-lg) !important; min-height: 0 !important; }
+html.dk .band-vivid .three .stat-cap { min-height: 2.8em; }
+html.dk .band-vivid .three h2 { margin-top: 28px; }
+
+/* Cards and chips share the scale. */
+html.dk .post-card, html.dk .free-cards > li > a, html.dk .use, html.dk .get .oses li { border-radius: var(--r-lg) !important; }
+html.dk .faq-cats button, html.dk .trace-pick button { border-radius: var(--r-sm); height: 32px; padding: 0 12px; font-size: 13.5px; }
+
+/* Focus you can see, from the keyboard only. */
+html.dk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+html.dk [id] { scroll-margin-top: 88px; }
+/* Phones hide Download in the bar, so Docs keeps the fill there. */
+@media (max-width: 560px) {
+  html.dk.dk .nav .nav-inner .btn.sm:not(.ghost) { background: var(--vivid) !important; border-color: var(--vivid) !important; color: var(--accent-fg, #fff) !important; }
+}
+
+/* ---------- kalypso-tui, drawn as an interface (no captures, no box-drawing) ----------
+   Its own dark palette in both site modes, like the live app window above it. */
+html.dk .tui { --t-bg: #0e0e10; --t-1: #141417; --t-2: #1b1b1f; --t-line: #24242a; --t-fg: #ececef; --t-2fg: #a1a1aa; --t-3fg: #6b6b74;
+  --t-up: #4ade80; --t-down: #f87171; --t-add: rgba(74, 222, 128, .1); --t-del: rgba(248, 113, 113, .1);
+  background: var(--t-bg); color: var(--t-fg); font: 14px/1.55 var(--font); }
+html.dk .tui code, html.dk .tui kbd, html.dk .tui pre { font-family: var(--mono, "Geist Mono", ui-monospace, monospace); }
+html.dk .tui-body { display: grid; grid-template-columns: 208px minmax(0, 1fr); height: 560px; }
+
+/* Pages */
+html.dk .tui-side { display: flex; flex-direction: column; gap: 2px; padding: 14px 10px; border-right: 1px solid var(--t-line); }
+html.dk .tui-side [role="tab"] { display: flex; align-items: center; justify-content: space-between; height: 34px; padding: 0 10px; border: 0; border-radius: 6px;
+  background: none; color: var(--t-2fg); font: 500 14px var(--font); text-align: left; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
+html.dk .tui-side [role="tab"]:hover { color: var(--t-fg); background: var(--t-1); }
+html.dk .tui-side [role="tab"][aria-selected="true"] { color: var(--t-fg); background: var(--t-2); }
+html.dk .tui kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border: 1px solid var(--t-line); border-radius: 5px;
+  background: var(--t-1); color: var(--t-3fg); font-size: 11px; line-height: 1; }
+html.dk .tui-meta { margin-top: auto; display: grid; gap: 4px; padding: 12px 10px 4px; border-top: 1px solid var(--t-line); font-size: 12.5px; color: var(--t-3fg); }
+html.dk .tui-meta b { color: var(--t-fg); font-weight: 500; font-variant-numeric: tabular-nums; }
+html.dk .tui-model { color: var(--t-2fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.dk .tui-ok::before, html.dk .tui .dot::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; vertical-align: 1px; background: var(--t-3fg); }
+html.dk .tui-ok::before, html.dk .tui .dot.up::before { background: var(--t-up); }
+html.dk .tui .dot.down::before { background: var(--t-down); }
+
+html.dk .tui-main { position: relative; min-width: 0; overflow: hidden; }
+html.dk .tui-pane { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 20px 24px; overflow: auto; }
+html.dk .tui-pane[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html.dk .tui-pane.in { animation: tui-in 220ms cubic-bezier(0.23, 1, 0.32, 1); }
+  html.dk .tui.seen .tui-chat > li { animation: tui-in 420ms cubic-bezier(0.23, 1, 0.32, 1) both; animation-delay: calc(var(--i) * 70ms); }
+}
+@keyframes tui-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* Chat */
+html.dk .tui-chat { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 760px; }
+html.dk .tui-msg { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; }
+html.dk .tui-msg .tui-who { color: var(--t-3fg); font-size: 13px; padding-top: 1px; }
+html.dk .tui-msg:not(.you) .tui-who { color: var(--t-fg); font-weight: 500; }
+html.dk .tui-msg p { margin: 0; color: var(--t-fg); }
+html.dk .tui-msg.you p { color: var(--t-2fg); }
+html.dk .tui-status, html.dk .tui-done { margin-left: 84px; font-size: 12.5px; color: var(--t-3fg); }
+html.dk .tui-done::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: var(--t-up); vertical-align: 1px; }
+html.dk .tui-tool { margin-left: 84px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; color: var(--t-3fg); }
+html.dk .tui-tool > span { padding: 1px 7px; border: 1px solid var(--t-line); border-radius: 5px; font-size: 12px; color: var(--t-2fg); }
+html.dk .tui-tool code { color: var(--t-fg); font-size: 12.5px; }
+html.dk .tui-tool em { flex-basis: 100%; font-style: normal; font-size: 12.5px; }
+html.dk .tui-diff { flex-basis: 100%; margin: 4px 0 0; border: 1px solid var(--t-line); border-radius: 8px; overflow: hidden; font-size: 12.5px; line-height: 1.7; }
+html.dk .tui-diff i { display: block; font-style: normal; padding: 0 12px; white-space: pre; }
+html.dk .tui-diff s { text-decoration: none; display: inline-block; width: 28px; color: var(--t-3fg); }
+html.dk .tui-diff .del { background: var(--t-del); color: #fca5a5; }
+html.dk .tui-diff .add { background: var(--t-add); color: #86efac; }
+html.dk .tui-input { margin-top: auto; display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 8px 0 14px;
+  border: 1px solid var(--t-line); border-radius: 10px; background: var(--t-1); color: var(--t-3fg); font-size: 13.5px; }
+html.dk .tui-input code { color: var(--t-2fg); }
+
+/* Lists with a detail pane (Crew, Proofs) */
+html.dk .tui-split { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; height: 100%; }
+html.dk .tui-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; align-content: start; }
+html.dk .tui-list li { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; }
+html.dk .tui-list li.on { background: var(--t-2); }
+html.dk .tui-list b { font-weight: 500; }
+html.dk .tui-list .dot, html.dk .tui-table .dot { font-size: 12.5px; color: var(--t-2fg); }
+html.dk .tui-detail { min-width: 0; padding-left: 24px; border-left: 1px solid var(--t-line); }
+html.dk .tui-detail h3 { margin: 2px 0 4px; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; color: var(--t-fg); }
+html.dk .tui-detail h4 { margin: 22px 0 8px; font-size: 12.5px; font-weight: 500; color: var(--t-3fg); }
+html.dk .tui-dim { margin: 0; color: var(--t-2fg); font-size: 13.5px; }
+html.dk .tui dl { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 6px 12px; margin: 18px 0 0; font-size: 13.5px; }
+html.dk .tui dt { color: var(--t-3fg); }
+html.dk .tui dd { margin: 0; }
+html.dk .tui-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13.5px; color: var(--t-2fg); }
+html.dk .tui-steps li { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 12px; }
+html.dk .tui-steps span { color: var(--t-3fg); font-size: 12.5px; }
+html.dk .tui-steps code { color: var(--t-fg); font-size: 12.5px; }
+html.dk .tui-out { margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--t-line); border-radius: 8px; background: var(--t-1); font-size: 12.5px; line-height: 1.7; color: var(--t-2fg); white-space: pre-wrap; }
+html.dk .tui-out b { color: var(--t-fg); font-weight: 500; }
+
+/* Board */
+html.dk .tui-board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; height: 100%; }
+html.dk .tui-board > div { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 10px; background: var(--t-1); }
+html.dk .tui-board h4 { margin: 0 2px 4px; font-size: 13px; font-weight: 500; color: var(--t-2fg); }
+html.dk .tui-board h4 span { margin-left: 4px; color: var(--t-3fg); font-variant-numeric: tabular-nums; }
+html.dk .tui-board article { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--t-line); border-radius: 8px; background: var(--t-bg); }
+html.dk .tui-board article.on { border-color: #3a3a42; }
+html.dk .tui-board article b { font-weight: 500; font-size: 13.5px; line-height: 1.4; }
+html.dk .tui-board article span { font-size: 12.5px; color: var(--t-3fg); }
+html.dk .tui-board article.bad span { color: #fca5a5; }
+html.dk .tui-empty { margin: 4px 2px; font-size: 12.5px; color: var(--t-3fg); }
+
+/* Tables (Sandboxes, Servers) */
+html.dk .tui-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+html.dk .tui-table th { padding: 0 12px 10px; text-align: left; font-weight: 500; font-size: 12.5px; color: var(--t-3fg); border-bottom: 1px solid var(--t-line); }
+html.dk .tui-table td { padding: 12px; border-bottom: 1px solid var(--t-line); color: var(--t-2fg); white-space: nowrap; }
+html.dk .tui-table td:first-child { color: var(--t-fg); font-weight: 500; }
+html.dk .tui-table tr.on td { background: var(--t-1); }
+html.dk .tui-table code { font-size: 12.5px; color: var(--t-2fg); }
+html.dk .tui-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+html.dk .tui-note { margin: 14px 12px 0; font-size: 13px; color: #fca5a5; }
+
+html.dk .tui-keys { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 10px 16px; border-top: 1px solid var(--t-line); font-size: 12.5px; color: var(--t-3fg); }
+html.dk .tui-keys span { display: inline-flex; align-items: center; gap: 5px; }
+
+@media (max-width: 900px) {
+  html.dk .tui-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); height: 600px; }
+  html.dk .tui-side { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--t-line); padding: 8px; }
+  html.dk .tui-side [role="tab"] { flex: none; gap: 8px; }
+  html.dk .tui-side kbd, html.dk .tui-meta, html.dk .tui-keys { display: none; }
+  html.dk .tui-pane { padding: 16px; }
+  html.dk .tui-msg { grid-template-columns: 1fr; gap: 2px; }
+  html.dk .tui-status, html.dk .tui-done, html.dk .tui-tool { margin-left: 0; }
+  html.dk .tui-split { grid-template-columns: 1fr; }
+  html.dk .tui-detail { padding-left: 0; border-left: 0; }
+  html.dk .tui-board { grid-template-columns: repeat(5, 220px); overflow-x: auto; }
+  html.dk .tui-pane:has(.tui-table) { overflow-x: auto; }
+}
+/* The window stays dark in both site modes (the app window above flips; this one is a terminal app). */
+html.dk.dk .live.tui, html.dk.dk .live.tui .live-bar { background: var(--t-bg); }
+html.dk.dk .live.tui { border-color: #2a2a31; }
+html.dk.dk .live.tui .live-bar { border-bottom-color: var(--t-line); color: var(--t-3fg); }
+html.dk.dk .live.tui .live-title { color: var(--t-fg); }
+html.dk.dk .live.tui .live-dots i { background: #2c2c33; }
+/* The KX mark from the terminal app's status panel: its block letters as squares, with the shadow and the glint. */
+html.dk .tui-kx { display: block; width: 116px; height: auto; margin: 0 0 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  html.dk .tui-kx-glint { animation: kx-glint 6s cubic-bezier(0.77, 0, 0.175, 1) infinite; transform: skewX(-20deg); }
+}
+@keyframes kx-glint { 0% { transform: translateX(0) skewX(-20deg); } 30%, 100% { transform: translateX(150px) skewX(-20deg); } }
+/* Copy buttons in the code windows. */
+html.dk .mac .copy { margin-left: auto; height: 26px; padding: 0 10px; border: 1px solid #2f2f36; border-radius: 6px; background: transparent; color: #a1a1aa;
+  font: 500 12px var(--font); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease); }
+html.dk .mac .copy:hover { background: rgba(255, 255, 255, .06); color: #ececef; }
+html.dk .mac .copy:active { transform: scale(0.97); }
+html.dk .mac-server .server-code code { white-space: pre-wrap; word-break: break-all; }

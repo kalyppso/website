@@ -421,7 +421,7 @@ main > .layers { padding-top: 96px; padding-bottom: 104px; }
 }
 
 /* Theme toggle in the nav. */
-.theme-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line-2); border-radius: 999px; background: none; color: var(--text-2); cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+.theme-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line-2); border-radius: 999px; background: none; color: var(--text-2); cursor: pointer; transition: color 0.2s, border-color 0.2s, transform 160ms var(--ease); }
 .theme-btn:hover { color: var(--text); border-color: var(--line-3); }
 .theme-btn svg { width: 16px; height: 16px; }
 .theme-btn .i-sun { display: none; }
@@ -654,7 +654,7 @@ main > .ask::after, main > .get::after { display: none !important; }
 /* ---------- Hand off: four separate cards ---------- */
 .uses-grid { gap: 16px !important; border: 0 !important; }
 .use { border: 1px solid var(--line-2) !important; border-radius: 14px; background: var(--panel); transition: border-color 0.25s var(--ease), transform 0.3s var(--ease); }
-.use:hover { border-color: var(--line-3) !important; transform: translateY(-2px); }
+.use:hover { border-color: var(--line-3) !important; }
 
 /* ---------- A bigger pecten ---------- */
 .hero-pecten .pecten { width: 165% !important; bottom: -8% !important; }

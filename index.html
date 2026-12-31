@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="docker.css?v=31">
+  <link rel="stylesheet" href="docker.css?v=36">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -107,11 +107,117 @@
       </ul>
     </section>
 
-    <section class="stage stage-term" aria-label="kalypso-tui, captured">
-      <div class="stage-head"><span class="tag">In a terminal</span><h2>The same crew, from a terminal. <span>Captured from kalypso-tui. Pick a page.</span></h2></div>
-      <div class="live term-live">
+    <section class="stage stage-term" aria-labelledby="tui-title">
+      <div class="stage-head"><span class="tag">In a terminal</span><h2 id="tui-title">The same crew, from a terminal. <span>kalypso-tui, with sample data. Pick a page.</span></h2></div>
+      <div class="live tui" data-tui>
         <div class="live-bar"><span class="live-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="live-title">kalypso-tui <em>sample data</em></span><span class="live-hint"><a href="docs/guides/terminal">Terminal guide</a></span></div>
-        <iframe class="term-frame" src="demo/tui.html" title="kalypso-tui, captured with sample data" loading="lazy"></iframe>
+        <div class="tui-body">
+          <div class="tui-side" role="tablist" aria-label="kalypso-tui pages">
+            <button role="tab" id="tt-chat" aria-controls="tp-chat" aria-selected="true">Chat<kbd>1</kbd></button>
+            <button role="tab" id="tt-crew" aria-controls="tp-crew" aria-selected="false" tabindex="-1">Crew<kbd>2</kbd></button>
+            <button role="tab" id="tt-board" aria-controls="tp-board" aria-selected="false" tabindex="-1">Board<kbd>3</kbd></button>
+            <button role="tab" id="tt-sandboxes" aria-controls="tp-sandboxes" aria-selected="false" tabindex="-1">Sandboxes<kbd>4</kbd></button>
+            <button role="tab" id="tt-proofs" aria-controls="tp-proofs" aria-selected="false" tabindex="-1">Proofs<kbd>5</kbd></button>
+            <button role="tab" id="tt-servers" aria-controls="tp-servers" aria-selected="false" tabindex="-1">Servers<kbd>6</kbd></button>
+            <div class="tui-meta">
+              <svg class="tui-kx" viewBox="0 0 102 84" role="img" aria-label="KX" shape-rendering="crispEdges"><defs><linearGradient id="kx-face" gradientUnits="userSpaceOnUse" x1="0" x2="96" y1="0" y2="0"><stop offset="0" stop-color="#f4f4f6"/><stop offset="1" stop-color="#8b8b95"/></linearGradient><linearGradient id="kx-glint" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="kx-clip"><rect x="0" y="0" width="6" height="12"/><rect x="6" y="0" width="6" height="12"/><rect x="30" y="0" width="6" height="12"/><rect x="36" y="0" width="6" height="12"/><rect x="48" y="0" width="6" height="12"/><rect x="54" y="0" width="6" height="12"/><rect x="78" y="0" width="6" height="12"/><rect x="84" y="0" width="6" height="12"/><rect x="0" y="12" width="6" height="12"/><rect x="6" y="12" width="6" height="12"/><rect x="24" y="12" width="6" height="12"/><rect x="30" y="12" width="6" height="12"/><rect x="54" y="12" width="6" height="12"/><rect x="60" y="12" width="6" height="12"/><rect x="72" y="12" width="6" height="12"/><rect x="78" y="12" width="6" height="12"/><rect x="0" y="24" width="6" height="12"/><rect x="6" y="24" width="6" height="12"/><rect x="12" y="24" width="6" height="12"/><rect x="18" y="24" width="6" height="12"/><rect x="24" y="24" width="6" height="12"/><rect x="60" y="24" width="6" height="12"/><rect x="66" y="24" width="6" height="12"/><rect x="72" y="24" width="6" height="12"/><rect x="0" y="36" width="6" height="12"/><rect x="6" y="36" width="6" height="12"/><rect x="24" y="36" width="6" height="12"/><rect x="30" y="36" width="6" height="12"/><rect x="54" y="36" width="6" height="12"/><rect x="60" y="36" width="6" height="12"/><rect x="72" y="36" width="6" height="12"/><rect x="78" y="36" width="6" height="12"/><rect x="0" y="48" width="6" height="12"/><rect x="6" y="48" width="6" height="12"/><rect x="30" y="48" width="6" height="12"/><rect x="36" y="48" width="6" height="12"/><rect x="48" y="48" width="6" height="12"/><rect x="54" y="48" width="6" height="12"/><rect x="78" y="48" width="6" height="12"/><rect x="84" y="48" width="6" height="12"/></clipPath></defs><g fill="#26262c"><rect x="12" y="12" width="6" height="12"/><rect x="36" y="12" width="6" height="12"/><rect x="42" y="12" width="6" height="12"/><rect x="84" y="12" width="6" height="12"/><rect x="90" y="12" width="6" height="12"/><rect x="30" y="24" width="6" height="12"/><rect x="36" y="24" width="6" height="12"/><rect x="78" y="24" width="6" height="12"/><rect x="84" y="24" width="6" height="12"/><rect x="12" y="36" width="6" height="12"/><rect x="18" y="36" width="6" height="12"/><rect x="66" y="36" width="6" height="12"/><rect x="12" y="48" width="6" height="12"/><rect x="60" y="48" width="6" height="12"/><rect x="66" y="48" width="6" height="12"/><rect x="6" y="60" width="6" height="12"/><rect x="12" y="60" width="6" height="12"/><rect x="36" y="60" width="6" height="12"/><rect x="42" y="60" width="6" height="12"/><rect x="54" y="60" width="6" height="12"/><rect x="60" y="60" width="6" height="12"/><rect x="84" y="60" width="6" height="12"/><rect x="90" y="60" width="6" height="12"/></g><g fill="url(#kx-face)"><rect x="0" y="0" width="6" height="12"/><rect x="6" y="0" width="6" height="12"/><rect x="30" y="0" width="6" height="12"/><rect x="36" y="0" width="6" height="12"/><rect x="48" y="0" width="6" height="12"/><rect x="54" y="0" width="6" height="12"/><rect x="78" y="0" width="6" height="12"/><rect x="84" y="0" width="6" height="12"/><rect x="0" y="12" width="6" height="12"/><rect x="6" y="12" width="6" height="12"/><rect x="24" y="12" width="6" height="12"/><rect x="30" y="12" width="6" height="12"/><rect x="54" y="12" width="6" height="12"/><rect x="60" y="12" width="6" height="12"/><rect x="72" y="12" width="6" height="12"/><rect x="78" y="12" width="6" height="12"/><rect x="0" y="24" width="6" height="12"/><rect x="6" y="24" width="6" height="12"/><rect x="12" y="24" width="6" height="12"/><rect x="18" y="24" width="6" height="12"/><rect x="24" y="24" width="6" height="12"/><rect x="60" y="24" width="6" height="12"/><rect x="66" y="24" width="6" height="12"/><rect x="72" y="24" width="6" height="12"/><rect x="0" y="36" width="6" height="12"/><rect x="6" y="36" width="6" height="12"/><rect x="24" y="36" width="6" height="12"/><rect x="30" y="36" width="6" height="12"/><rect x="54" y="36" width="6" height="12"/><rect x="60" y="36" width="6" height="12"/><rect x="72" y="36" width="6" height="12"/><rect x="78" y="36" width="6" height="12"/><rect x="0" y="48" width="6" height="12"/><rect x="6" y="48" width="6" height="12"/><rect x="30" y="48" width="6" height="12"/><rect x="36" y="48" width="6" height="12"/><rect x="48" y="48" width="6" height="12"/><rect x="54" y="48" width="6" height="12"/><rect x="78" y="48" width="6" height="12"/><rect x="84" y="48" width="6" height="12"/></g><g clip-path="url(#kx-clip)"><rect class="tui-kx-glint" x="-36" y="-12" width="30" height="108" fill="url(#kx-glint)"/></g></svg>
+              <span class="tui-model">google/gemini-3.8-flash</span>
+              <span><b>$0.08</b> today</span>
+              <span class="tui-ok">Nothing waiting</span>
+            </div>
+          </div>
+
+          <div class="tui-main">
+            <div class="tui-pane" role="tabpanel" id="tp-chat" aria-labelledby="tt-chat">
+              <ol class="tui-chat">
+                <li class="tui-status">google/gemini-3.8-flash · 5 tools</li>
+                <li class="tui-msg you"><span class="tui-who">you</span><p>The login test on main fails about one run in five. Find out why and fix it.</p></li>
+                <li class="tui-msg"><span class="tui-who">kalypso</span><p>I'll give this to <b>tester</b> with a check, so it only counts as done when the test passes 20 times in a row.</p></li>
+                <li class="tui-tool"><span>task</span><code>kx task tester "Fix the flaky login test"</code><em>queued · check: npm test -- login --repeat 20</em></li>
+                <li class="tui-tool"><span>edit</span><code>src/auth/session.ts</code>
+                  <pre class="tui-diff"><i class="del"><s>42</s>- const expires = Date.now() + ttl</i><i class="add"><s>42</s>+ const expires = clock.now() + ttl</i></pre></li>
+                <li class="tui-msg"><span class="tui-who">kalypso</span><p>Tester found it: the session expiry read the real clock while the test froze a fake one, so a slow run expired the session early. The fix uses the shared clock. The check passed 20 of 20 runs; the task is in review on the Board.</p></li>
+                <li class="tui-done">Done · 4 turns · 6,031 in, 412 out tokens</li>
+              </ol>
+              <div class="tui-input"><span>Write to kalypso, or <code>:talk</code> to another agent</span><kbd>i</kbd></div>
+            </div>
+
+            <div class="tui-pane" role="tabpanel" id="tp-crew" aria-labelledby="tt-crew" hidden>
+              <div class="tui-split">
+                <ul class="tui-list">
+                  <li class="on"><b>kalypso</b><span class="dot up">running</span></li>
+                  <li><b>reviewer</b><span class="dot up">running</span></li>
+                  <li><b>tester</b><span class="dot up">running</span></li>
+                </ul>
+                <div class="tui-detail">
+                  <h3>kalypso</h3>
+                  <p class="tui-dim">Plans the work, starts agents and reports back.</p>
+                  <dl><dt>Model</dt><dd>google/gemini-3.8-flash</dd><dt>Restart</dt><dd>on failure</dd><dt>Sandbox</dt><dd>microsandbox · no internet</dd></dl>
+                  <h4>Latest run</h4>
+                  <ol class="tui-steps">
+                    <li><span>input</span>The login test on main fails about one run in five.</li>
+                    <li><span>tool</span><code>kx task tester "Fix the flaky login test"</code></li>
+                    <li><span>tool</span><code>edit_file src/auth/session.ts</code></li>
+                    <li><span>text</span>Tester found it: the session expiry read the real clock…</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            <div class="tui-pane" role="tabpanel" id="tp-board" aria-labelledby="tt-board" hidden>
+              <div class="tui-board">
+                <div><h4>Queued <span>1</span></h4><article class="on"><b>Write the release notes for 1.4</b><span>reviewer</span></article></div>
+                <div><h4>Running <span>0</span></h4><p class="tui-empty">Nothing running</p></div>
+                <div><h4>Review <span>1</span></h4><article><b>Fix the flaky login test</b><span>tester · 20 of 20 passed</span></article></div>
+                <div><h4>Done <span>1</span></h4><article><b>Make the API answer under 200 ms</b><span>tester</span></article></div>
+                <div><h4>Failed <span>1</span></h4><article class="bad"><b>Review the open pull requests</b><span>reviewer · retried 3 times</span></article></div>
+              </div>
+            </div>
+
+            <div class="tui-pane" role="tabpanel" id="tp-sandboxes" aria-labelledby="tt-sandboxes" hidden>
+              <table class="tui-table">
+                <thead><tr><th>Name</th><th>Status</th><th>Engine</th><th>Internet</th><th>CPU · memory</th></tr></thead>
+                <tbody>
+                  <tr class="on"><td>kalypso</td><td><span class="dot up">running</span></td><td>microsandbox</td><td>off</td><td>2 · 2 GB</td></tr>
+                  <tr><td>reviewer</td><td><span class="dot">stopped</span></td><td>microsandbox</td><td>off</td><td>2 · 2 GB</td></tr>
+                  <tr><td>tester</td><td><span class="dot up">running</span></td><td>microsandbox</td><td>through the proxy</td><td>2 · 2 GB</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tui-pane" role="tabpanel" id="tp-proofs" aria-labelledby="tt-proofs" hidden>
+              <div class="tui-split">
+                <ul class="tui-list">
+                  <li class="on"><b>Fix the flaky login test</b><span class="dot up">verified</span></li>
+                  <li><b>Make the API answer under 200 ms</b><span class="dot up">verified</span></li>
+                </ul>
+                <div class="tui-detail">
+                  <h3>Fix the flaky login test</h3>
+                  <p class="tui-dim">Verified: the task's check passed, and KALYPSO ran it, not the agent.</p>
+                  <pre class="tui-out"><b>$ npm test -- login --repeat 20</b>
+login › keeps the session across a slow request
+  20 passed, 0 failed (20 runs)</pre>
+                  <h4>How it got there</h4>
+                  <ol class="tui-steps"><li><span>before</span>Reproduced: failed 4 of 20 runs, exit 1</li><li><span>after</span>Passed 20 of 20 runs, exit 0</li></ol>
+                </div>
+              </div>
+            </div>
+
+            <div class="tui-pane" role="tabpanel" id="tp-servers" aria-labelledby="tt-servers" hidden>
+              <table class="tui-table">
+                <thead><tr><th>Name</th><th>Status</th><th>Address</th><th>System</th><th class="num">Ping</th></tr></thead>
+                <tbody>
+                  <tr><td>build-01</td><td><span class="dot up">up</span></td><td><code>deploy@10.0.4.11</code></td><td>Ubuntu 24.04 · x86_64</td><td class="num">18 ms</td></tr>
+                  <tr class="on"><td>db-backup</td><td><span class="dot down">down</span></td><td><code>backup@10.0.4.30:2222</code></td><td>Ubuntu 22.04 · x86_64</td><td class="num">—</td></tr>
+                  <tr><td>gpu-box</td><td><span class="dot">not checked</span></td><td><code>ml@gpu.example.com</code></td><td></td><td class="num">—</td></tr>
+                  <tr><td>staging</td><td><span class="dot up">up</span></td><td><code>ops@staging.example.com</code></td><td>Debian 13 · arm64</td><td class="num">41 ms</td></tr>
+                </tbody>
+              </table>
+              <p class="tui-note">db-backup: connection timed out after 10 s</p>
+            </div>
+          </div>
+        </div>
+        <div class="tui-keys" aria-hidden="true"><span><kbd>1</kbd>–<kbd>6</kbd> pages</span><span><kbd>i</kbd> write</span><span><kbd>:</kbd> command</span><span><kbd>!</kbd> shell</span><span><kbd>,</kbd> settings</span></div>
       </div>
     </section>
 
@@ -387,12 +493,12 @@ docker compose logs kalypso | grep login</code></pre></div>
         <span class="tag">In a terminal</span>
         <h2 id="terminal-title">Run it in a terminal. <span>Over SSH too.</span></h2>
         <p class="sub">kalypso-tui is the same core with no window. Chat with kalypso, answer approvals and agents' questions, fork agents, run playbooks, install skills, import servers, and read the crew, the Board, Policies, proofs and spend. Vim keys, a command menu, themes, the mouse, and a terminal box in the same window.</p>
-        <p class="fine">On main now, in the next release. <a href="docs/guides/terminal">Terminal guide</a></p>
+        <p class="fine">Linux and macOS; on Windows, inside WSL. <a href="docs/guides/terminal">Terminal guide</a></p>
       </div>
-      <div class="mac mac-server"><div class="mac-bar"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mac-title">kalypso-tui</span><span class="mac-pad" aria-hidden="true"></span></div>
-<pre class="server-code"><code><span class="c"># from the repository</span>
-cd kalypso/src-tauri
-cargo run --release --features tui --bin kalypso-tui
+      <div class="mac mac-server"><div class="mac-bar"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mac-title">kalypso-tui</span><button class="copy" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/kalyppso/kalypso/main/install.sh | sh">Copy install command</button></div>
+<pre class="server-code"><code><span class="c"># install, then run</span>
+curl -fsSL https://raw.githubusercontent.com/kalyppso/kalypso/main/install.sh | sh
+kalypso-tui
 
 <span class="c"># : for commands, ctrl-t for a shell, , for settings</span>
 :run bugfix the login test fails on main</code></pre></div>
@@ -538,7 +644,7 @@ phases:
   </footer>
 
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="main.js?v=18" defer></script>
+  <script src="main.js?v=20" defer></script>
   <script>/* The floating bar turns dark over the dark bands, like the reference. */
     (function () {
       var bands = document.querySelectorAll(".band-dark"), on = new Set();

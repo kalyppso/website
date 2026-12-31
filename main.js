@@ -1064,3 +1064,44 @@ function makeOrb(el, size) {
     history.replaceState(null, "", "#" + id);
   });
 })();
+
+/* kalypso-tui section: tabs that switch pages, with 1–6 and the arrow keys while it has focus. */
+(function tui() {
+  const root = document.querySelector("[data-tui]");
+  if (!root) return;
+  const tabs = [...root.querySelectorAll('[role="tab"]')];
+  const show = (tab, focus) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      const pane = document.getElementById(t.getAttribute("aria-controls"));
+      pane.hidden = !on;
+      if (on) { pane.classList.remove("in"); void pane.offsetWidth; pane.classList.add("in"); }
+    }
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t) => t.addEventListener("click", () => show(t)));
+  root.addEventListener("keydown", (e) => {
+    if (e.target.closest("input, textarea")) return;
+    const i = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+    if (/^[1-6]$/.test(e.key)) show(tabs[Number(e.key) - 1], true);
+    else if (e.key === "ArrowDown" || e.key === "ArrowRight") show(tabs[(i + 1) % tabs.length], true);
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") show(tabs[(i - 1 + tabs.length) % tabs.length], true);
+    else return;
+    e.preventDefault();
+  });
+  root.querySelectorAll(".tui-chat > li").forEach((li, i) => li.style.setProperty("--i", i));
+  // The chat plays in once, the first time it scrolls into view.
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { root.classList.add("seen"); o.disconnect(); } }, { threshold: 0.35 }).observe(root);
+})();
+
+/* Copy buttons: copy their data-copy text and say so for a moment. */
+document.querySelectorAll("[data-copy]").forEach((b) => {
+  const label = b.textContent;
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; }
+    catch { b.textContent = "Copy failed"; }
+    setTimeout(() => { b.textContent = label; }, 1600);
+  });
+});
