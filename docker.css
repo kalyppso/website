@@ -831,3 +831,60 @@ html.dk .term-frame { display: block; width: 100%; height: 720px; border: 0; bac
 html.dk .post-card:active, html.dk .free-cards > li > a:active, html.dk .theme-btn:active { transform: scale(0.98); }
 /* The portrait's size before main.js measures it, so the hero doesn't jump on slow phones. */
 html.dk .hero .portrait { aspect-ratio: 790 / 1090; }
+
+/* ---------- Component pass (2026-12-31): shadcn/ui sizing and states, Vercel interface guidelines ----------
+   One radius scale (6/8/12), quiet outline borders instead of full-contrast ones, one primary action per
+   group, sentence-case labels, balanced headings, visible focus. Kalypso and the hero art are untouched. */
+html.dk { --r-sm: 6px; --r-md: 8px; --r-lg: 12px; --ring: color-mix(in srgb, var(--text) 45%, transparent); }
+
+/* Type: no widows in headings, no orphans in paragraphs, digits that line up. */
+html.dk h1, html.dk h2, html.dk h3 { text-wrap: balance; }
+html.dk p, html.dk .sub, html.dk .lede { text-wrap: pretty; }
+html.dk .stat, html.dk .compare td, html.dk .compare th, html.dk .free-list { font-variant-numeric: tabular-nums; }
+
+/* Section labels: a small muted line in sentence case, no square marker. */
+html.dk .tag { font: 500 13px/1.5 var(--font); letter-spacing: 0; text-transform: none; color: var(--text-3); opacity: 1; }
+html.dk .tag::before { display: none; }
+
+/* Buttons: 40px in the page, 36px in the bar; outline buttons get a subtle border and a hover fill. */
+html.dk .btn { height: 40px; padding: 0 16px; border-radius: var(--r-md); font-size: 14.5px; font-weight: 500; gap: 8px;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 160ms var(--ease); }
+html.dk .btn:not(.primary) { border-color: var(--line-3, var(--hair)); }
+html.dk .btn:not(.primary):hover { background: color-mix(in srgb, var(--text) 7%, transparent); border-color: var(--text-3); }
+html.dk .btn:active { transform: scale(0.97); }
+
+/* The bar: plain links, a ghost GitHub and theme button, and Download as the one filled action. */
+html.dk .nav .nav-link { font-size: 14px; padding: 6px 10px; border-radius: var(--r-sm); opacity: 0.85;
+  transition: background-color 150ms ease, opacity 150ms ease; }
+html.dk .nav .nav-link:hover { opacity: 1; background: color-mix(in srgb, currentColor 8%, transparent); }
+html.dk .nav .gh { height: 36px; border: 0; border-radius: var(--r-md); }
+html.dk .nav .theme-btn { border-color: transparent; border-radius: var(--r-md); }
+html.dk .nav .theme-btn:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+html.dk .nav .btn.sm { height: 36px; padding: 0 14px; border-radius: var(--r-md); font-size: 14px; font-weight: 500; }
+html.dk .nav .btn.sm.ghost { background: var(--vivid) !important; border-color: var(--vivid) !important; color: var(--accent-fg, #fff) !important; }
+html.dk.dk .nav .nav-inner .btn.sm:not(.ghost) { background: transparent !important; border-color: transparent !important; color: inherit !important; }
+html.dk.dk .nav .nav-inner .btn.sm:not(.ghost):hover { background: color-mix(in srgb, currentColor 8%, transparent) !important; }
+
+/* Download: each format is a real button; the one for your system is filled. */
+html.dk .oses a { font: 500 13px var(--font); padding: 0 12px; height: 32px; display: inline-flex; align-items: center;
+  border-radius: var(--r-sm); transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+html.dk .oses a:hover { background: color-mix(in srgb, var(--text) 7%, transparent); }
+html.dk .oses li.mine { outline: 1px solid var(--text-3); outline-offset: -1px; }
+html.dk .oses li.mine b::after { content: "Your system"; font: 500 11px/1.4 var(--font); padding: 1px 6px; border: 1px solid var(--line-3, var(--hair)); border-radius: var(--r-sm); }
+
+/* The three promises: cards with a border, the headings on one line across the row. */
+html.dk .band-vivid .three article { background: var(--panel, rgba(255,255,255,.06)) !important; border: 1px solid var(--line-3, var(--hair)) !important; border-radius: var(--r-lg) !important; min-height: 0 !important; }
+html.dk .band-vivid .three .stat-cap { min-height: 2.8em; }
+html.dk .band-vivid .three h2 { margin-top: 28px; }
+
+/* Cards and chips share the scale. */
+html.dk .post-card, html.dk .free-cards > li > a, html.dk .use, html.dk .get .oses li { border-radius: var(--r-lg) !important; }
+html.dk .faq-cats button, html.dk .trace-pick button { border-radius: var(--r-sm); height: 32px; padding: 0 12px; font-size: 13.5px; }
+
+/* Focus you can see, from the keyboard only. */
+html.dk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+html.dk [id] { scroll-margin-top: 88px; }
+/* Phones hide Download in the bar, so Docs keeps the fill there. */
+@media (max-width: 560px) {
+  html.dk.dk .nav .nav-inner .btn.sm:not(.ghost) { background: var(--vivid) !important; border-color: var(--vivid) !important; color: var(--accent-fg, #fff) !important; }
+}
