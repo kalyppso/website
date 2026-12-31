@@ -62,6 +62,7 @@
 <p>A run that hit its turn limit or its budget used to land in review like any other. Now the runners report that they stopped short, and the task fails with the reason, "stopped at its limit of 40 turns", instead of pretending to be done.</p>
 <h2>Why this works</h2>
 <p>Research on self-correction keeps finding the same thing: models get better from real feedback, like a failing test and its output, and much less from reviewing their own answer. A check turns "looks done" into "is done", and the retry gives the agent the one thing that helps it: the actual error.</p>
+<p>Retries have changed since: each one now starts in a fresh conversation with a note on what failed, and a planner, more effort and an optional bigger model can help. See <a href="agents-finish.html">How KALYPSO keeps agents from getting stuck</a>.</p>
 <p>Task checks are part of KALYPSO 1.0 (<a href="https://github.com/kalyppso/kalypso/issues/162">#162</a>).</p>
 </div>
       <footer class="post-more"><p>Keep reading</p><a class="post-next" href="spending-less.html"><span>Engineering · <time datetime="2026-11-28">November 28, 2026</time></span><b>Spending less without making agents worse</b></a><a class="post-next" href="keys-stay-home.html"><span>Security · <time datetime="2026-11-15">November 15, 2026</time></span><b>Your agents shouldn&#x27;t hold your keys</b></a></footer>

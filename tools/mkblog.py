@@ -18,6 +18,24 @@ SITE = "https://kalyppso.github.io/website"
 
 POSTS = [
     {
+        "slug": "agents-finish",
+        "tag": "Engineering",
+        "date": "2026-12-31",
+        "title": "How KALYPSO keeps agents from getting stuck",
+        "lead": "The harness decides when a task is done. Agents show evidence, a stuck detector asks for new ideas, and every retry starts fresh with a note on what failed.",
+        "image": "spiral-smoke",
+        "alt": "A glass spiral shell in smoky light",
+    },
+    {
+        "slug": "forks-playbooks-servers",
+        "tag": "Product",
+        "date": "2026-12-30",
+        "title": "Forks, playbooks, skills and servers",
+        "lead": "Fork an agent from any message, run playbooks with roles from agent files, install skills from git, import servers from Ansible, and spend less per task.",
+        "image": "valve-rose",
+        "alt": "A closed glass shell in rose haze",
+    },
+    {
         "slug": "memory",
         "tag": "Product",
         "date": "2026-12-02",
