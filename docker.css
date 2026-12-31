@@ -433,7 +433,6 @@ html.dk .blog-head h1 { font-size: clamp(42px, 5.4vw, 72px); }
 html.dk .blog-head .sub { font-size: 19px; color: var(--text-2); max-width: 52ch; margin: 0; }
 html.dk .blog-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 24px !important; }
 html.dk .post-card { display: flex; flex-direction: column; border: 1px solid var(--hair); border-radius: 16px; overflow: hidden; color: inherit; text-decoration: none; background: var(--paper); transition: border-color 0.25s, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
-html.dk .post-card:hover { border-color: #101010; transform: translateY(-2px); }
 html.dk .post-card.featured { grid-column: 1 / -1; flex-direction: row; }
 html.dk .post-card.featured .post-cover { flex: 1.2; aspect-ratio: auto; min-height: 360px; }
 html.dk .post-card.featured .post-card-copy { flex: 1; align-self: center; padding: 40px; }
@@ -494,11 +493,9 @@ html.dk .closer { display: grid !important; grid-template-columns: minmax(0, 1fr
 html.dk .closer-copy { display: grid; gap: 28px; }
 html.dk .closer-art { margin: 0; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3; }
 html.dk .closer-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
-html.dk .closer-art:hover img { transform: scale(1.04); }
 @media (max-width: 860px) { html.dk .closer { grid-template-columns: 1fr !important; } }
 /* Blog covers: the shell artwork. */
 html.dk .post-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
-html.dk .post-card:hover .post-cover img { transform: scale(1.03); }
 
 /* Fixes: the logo on pages in folders, the menu as its own glass layer, the row on one line. */
 html.dk[data-theme="light"] img[src*="assets/mark"] { filter: invert(1); }
@@ -587,7 +584,6 @@ html.dk .blog-feature .post-cover { aspect-ratio: 16 / 10; border-radius: 14px; 
 html.dk .blog-feature h2 { font-size: clamp(28px, 3vw, 40px); font-weight: 400; letter-spacing: -0.025em; line-height: 1.12; margin: 14px 0 14px; }
 html.dk .blog-feature-copy > p:not(.post-meta) { color: var(--text-2); line-height: 1.6; margin: 0 0 22px; }
 html.dk .blog-read { font-size: 14px; font-weight: 500; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
-html.dk .blog-feature:hover .post-cover img, html.dk .blog-row:hover .post-cover img { transform: scale(1.03); }
 html.dk .blog-rows { list-style: none; margin: 0; padding: 0; }
 html.dk .blog-rows li { border-bottom: 1px solid var(--hair); }
 html.dk .blog-row { display: grid; grid-template-columns: 190px minmax(0, 1fr) 112px; gap: 32px; align-items: center; padding: 28px 0; color: inherit; text-decoration: none; }
@@ -679,7 +675,6 @@ html.dk .cmp b { font-weight: 500; }
 /* Free models as cards, with each provider's mark. */
 html.dk .free-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 html.dk .free-cards > li > a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 24px; border: 1px solid var(--hair); border-radius: 14px; color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
-html.dk .free-cards > li > a:hover { border-color: var(--text-3); transform: translateY(-2px); }
 html.dk .fc-logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--night); color: #fffdfa; margin-bottom: 6px; }
 html.dk .fc-logo svg { width: 22px; height: 22px; }
 html.dk .mono-mark { font: 600 22px/1 var(--mono); }
@@ -764,7 +759,6 @@ html.dk .oc-up { position: absolute; left: -30px; top: -30px; width: 60px; heigh
 html.dk .r-in .oc-up { animation-duration: 60s; animation-direction: normal; }
 html.dk .oc-card { display: grid; place-items: center; width: 100%; height: 100%; border: 1px solid var(--hair); border-radius: 14px; background: #fffdfa; color: #101010; box-shadow: 0 12px 28px -16px rgba(16, 16, 16, .35); animation: card-flip 9s cubic-bezier(.65, 0, .35, 1) infinite; animation-delay: var(--d); transition: transform .25s; }
 html.dk .oc-card svg { width: 26px; height: 26px; }
-html.dk .oc-card:hover { animation-play-state: paused; transform: scale(1.12); }
 html.dk .orbit-core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 8px; width: 148px; padding: 22px 0 18px; border-radius: 26px; background: var(--night); color: #fffdfa; box-shadow: 0 24px 60px -24px rgba(16, 16, 16, .6); }
 html.dk .orbit-core img, html.dk[data-theme="light"] .orbit-core img[src*="assets/mark"] { filter: none; }
 html.dk .orbit-core b { font: 500 13px var(--mono); letter-spacing: .1em; }
@@ -822,3 +816,18 @@ html.dk .term-live .live-title { color: #f2f2f5 !important; }
 html.dk .term-live .live-hint a { color: #9a9aa3; }
 html.dk .term-frame { display: block; width: 100%; height: 720px; border: 0; background: #0e0e10; }
 @media (max-width: 900px) { html.dk .stage-term { display: none; } }
+
+/* Hover motion only where there is a real pointer: a tap on a phone fires a sticky hover. */
+@media (hover: hover) and (pointer: fine) {
+  html.dk .post-card:hover { border-color: #101010; transform: translateY(-2px); }
+  html.dk .closer-art:hover img { transform: scale(1.04); }
+  html.dk .post-card:hover .post-cover img { transform: scale(1.03); }
+  html.dk .blog-feature:hover .post-cover img, html.dk .blog-row:hover .post-cover img { transform: scale(1.03); }
+  html.dk .free-cards > li > a:hover { border-color: var(--text-3); transform: translateY(-2px); }
+  html.dk .oc-card:hover { animation-play-state: paused; transform: scale(1.12); }
+  .use:hover { transform: translateY(-2px); }
+}
+/* Press feedback on everything clickable that moves nowhere else. */
+html.dk .post-card:active, html.dk .free-cards > li > a:active, html.dk .theme-btn:active { transform: scale(0.98); }
+/* The portrait's size before main.js measures it, so the hero doesn't jump on slow phones. */
+html.dk .hero .portrait { aspect-ratio: 790 / 1090; }
